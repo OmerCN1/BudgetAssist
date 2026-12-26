@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react"
 
-const STORAGE_KEY = "bf_theme"
+// Eski "bf_theme" anahtarı seçim yapılmasa da "dark" yazıyordu; yeni tasarım açık temayla başlar.
+const STORAGE_KEY = "ba_theme"
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem(STORAGE_KEY) || "dark"
+      return localStorage.getItem(STORAGE_KEY) || "light"
     } catch {
-      return "dark"
+      return "light"
     }
   })
 

@@ -74,7 +74,7 @@ export default function Subscriptions({ cats, rules, onSaveRule, onCreateFromRul
             <input placeholder="Netflix, Spotify, kira..." value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} style={inputStyle} />
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {SUGGESTIONS.map((name) => (
-                <button key={name} type="button" onClick={() => setForm((p) => ({ ...p, name }))} style={{ ...btnGhost, padding: "6px 9px", fontSize: 11 }}>
+                <button key={name} type="button" onClick={() => setForm((p) => ({ ...p, name }))} style={{ ...btnGhost, padding: "6px 9px", fontSize: 13 }}>
                   {name}
                 </button>
               ))}
@@ -110,7 +110,7 @@ export default function Subscriptions({ cats, rules, onSaveRule, onCreateFromRul
                 const daysUntil = rule.nextDate ? Math.ceil((new Date(rule.nextDate) - new Date()) / 86400000) : null
                 const isSoon = daysUntil !== null && daysUntil <= 7
                 return (
-                  <div key={rule.id} className="sub-rule-row" style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: 12, alignItems: "center", border: `1px solid ${S.border}`, borderRadius: 8, padding: 12 }}>
+                  <div key={rule.id} className="sub-rule-row" style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: 12, alignItems: "center", border: `1px solid ${S.border}`, borderRadius: 6, padding: 12 }}>
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
                         <span style={{ color: S.text, fontWeight: 800 }}>{rule.name}</span>
@@ -118,14 +118,14 @@ export default function Subscriptions({ cats, rules, onSaveRule, onCreateFromRul
                           {daysUntil === 0 ? "Bugün" : daysUntil === 1 ? "Yarın" : rule.nextDate}
                         </span>
                       </div>
-                      <div style={{ color: S.muted, fontSize: 12 }}>
+                      <div style={{ color: S.muted, fontSize: 14 }}>
                         {rule.frequency === "monthly" ? "Aylık" : "Haftalık"}
                       </div>
                     </div>
                     <div className="finance-number" style={{ color: S.rose, fontFamily: FONT_MONO, fontWeight: 800 }}>
                       -{TRY(rule.amount)}
                     </div>
-                    <button onClick={() => onCreateFromRule(rule)} style={{ ...btnGhost, padding: "7px 10px", fontSize: 12 }}>
+                    <button onClick={() => onCreateFromRule(rule)} style={{ ...btnGhost, padding: "7px 10px", fontSize: 14 }}>
                       Kayda Düş
                     </button>
                   </div>

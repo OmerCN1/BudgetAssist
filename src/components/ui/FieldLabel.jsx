@@ -5,13 +5,11 @@ export default function FieldLabel({ children }) {
     <div
       className="field-label"
       style={{
-        fontSize: 12,
-        fontWeight: 800,
-        letterSpacing: 0,
-        textTransform: "uppercase",
+        fontSize: 15,
+        fontWeight: 700,
         color: S.sub,
         marginBottom: 10,
-        marginTop: 30,
+        marginTop: 0,
       }}
     >
       {children}

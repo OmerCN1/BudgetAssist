@@ -10,8 +10,7 @@ import {
   btnGhost,
   btnDanger,
   btnPrimary,
-  PALETTE,
-} from "../../constants/theme"
+  PALETTE, tint } from "../../constants/theme"
 import { TRY } from "../../utils/helpers"
 
 const CATEGORY_ICONS = [
@@ -41,20 +40,20 @@ export default function Categories({
             width: 42,
             height: 42,
             borderRadius: 11,
-            background: c.color + "22",
+            background: tint(c.color, 45),
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             flexShrink: 0,
           }}
         >
-          <div style={{ color: c.color, fontWeight: 900, fontSize: 15 }}>
+          <div style={{ color: S.text, fontWeight: 700, fontSize: 15 }}>
             {c.icon?.slice(0, 2) || "•"}
           </div>
         </div>
         <div style={{ flex: 1, overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 2 }}>
-            <div style={{ fontWeight: 700, fontSize: 14, color: S.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ fontWeight: 700, fontSize: 16, color: S.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {c.name}
             </div>
             <span className={`cat-type-badge cat-type-badge--${c.isIncome ? "income" : "expense"}`}>
@@ -62,11 +61,11 @@ export default function Categories({
             </span>
           </div>
           {!c.isIncome && c.budget > 0 ? (
-            <div style={{ fontSize: 11, color: S.muted, fontFamily: FONT_MONO }}>
+            <div style={{ fontSize: 13, color: S.muted, fontFamily: FONT_MONO }}>
               Limit: {TRY(c.budget)}
             </div>
           ) : (
-            <div style={{ fontSize: 11, color: S.muted }}>Limitsiz</div>
+            <div style={{ fontSize: 13, color: S.muted }}>Limitsiz</div>
           )}
         </div>
       </div>
@@ -76,7 +75,7 @@ export default function Categories({
           style={{
             ...btnGhost,
             padding: "5px 0",
-            fontSize: 11,
+            fontSize: 13,
             flex: 1,
             textAlign: "center",
           }}
@@ -110,7 +109,7 @@ export default function Categories({
         </div>
       </div>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: S.green, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 800, color: S.green, marginBottom: 10 }}>
           Gelir Kategorileri
         </div>
         <div
@@ -129,7 +128,7 @@ export default function Categories({
         </div>
       </div>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: S.rose, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 800, color: S.rose, marginBottom: 10 }}>
           Gider Kategorileri
         </div>
         <div
@@ -176,9 +175,9 @@ export default function Categories({
                   onClick={() => setCatForm((p) => ({ ...p, icon }))}
                   style={{
                     height: 38,
-                    borderRadius: 8,
+                    borderRadius: 6,
                     border: `1px solid ${catForm.icon === icon ? S.green : S.border}`,
-                    background: catForm.icon === icon ? "rgba(78,222,163,0.14)" : "rgba(255,255,255,0.04)",
+                    background: catForm.icon === icon ? "color-mix(in srgb, var(--mint) 25%, transparent)" : "var(--wash)",
                     cursor: "pointer",
                     fontSize: 18,
                   }}
@@ -212,11 +211,11 @@ export default function Categories({
                       catForm.isIncome === v ? c : S.border
                     }`,
                     background:
-                      catForm.isIncome === v ? c + "1a" : "transparent",
+                      catForm.isIncome === v ? tint(c, 10) : "transparent",
                     color: catForm.isIncome === v ? c : S.muted,
                     cursor: "pointer",
                     fontWeight: 700,
-                    fontSize: 13,
+                    fontSize: 15,
                     fontFamily: FONT_BODY,
                   }}
                 >
@@ -235,7 +234,7 @@ export default function Categories({
                   style={{
                     width: 30,
                     height: 30,
-                    borderRadius: 8,
+                    borderRadius: 6,
                     background: col,
                     padding: 0,
                     cursor: "pointer",

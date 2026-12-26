@@ -31,7 +31,6 @@ export default function Modal({ title, onClose, onSave, children }) {
         alignItems: "center",
         justifyContent: "center",
         zIndex: 100,
-        backdropFilter: "blur(18px)",
         padding: 18,
       }}
     >
@@ -58,7 +57,7 @@ export default function Modal({ title, onClose, onSave, children }) {
             className="modal-close-button"
             onClick={onClose}
             style={{
-              borderRadius: 8,
+              borderRadius: 6,
               cursor: "pointer",
               fontSize: 22,
               lineHeight: 1,

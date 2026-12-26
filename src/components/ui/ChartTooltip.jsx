@@ -9,12 +9,10 @@ export default function ChartTooltip({ active, payload, label }) {
       style={{
         background: "var(--bf-tooltip-bg)",
         border: "1px solid var(--bf-tooltip-border)",
-        borderRadius: 8,
+        borderRadius: 6,
         padding: "10px 14px",
-        fontSize: 12,
+        fontSize: 14,
         color: "var(--bf-tooltip-text)",
-        boxShadow: "var(--bf-tooltip-shadow)",
-        backdropFilter: "blur(24px)",
       }}
     >
       <div style={{ color: "var(--bf-tooltip-label)", marginBottom: 5, fontFamily: FONT_BODY }}>
@@ -24,11 +22,11 @@ export default function ChartTooltip({ active, payload, label }) {
         <div
           key={i}
           style={{
-            color: p.color,
             fontFamily: FONT_MONO,
             fontWeight: 600,
           }}
         >
+          <i style={{ display: "inline-block", width: 10, height: 10, marginRight: 7, background: p.color }} />
           {p.name}: {TRY(p.value)}
         </div>
       ))}

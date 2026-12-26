@@ -8,15 +8,13 @@ function HealthCard({ label, status, detail }) {
     <div className="admin-health-card">
       <div className={`admin-health-dot ${dotClass}`} />
       <div style={{ flex: 1 }}>
-        <div style={{ color: "#dde4dd", fontWeight: 700, fontSize: "0.875rem" }}>{label}</div>
-        {detail && <div style={{ color: "#86948a", fontSize: "0.75rem", marginTop: "0.2rem" }}>{detail}</div>}
+        <div style={{ color: "var(--text)", fontWeight: 700, fontSize: "1rem" }}>{label}</div>
+        {detail && <div style={{ color: "var(--muted)", fontSize: "0.875rem", marginTop: "0.2rem" }}>{detail}</div>}
       </div>
       <span style={{
-        fontSize: "0.65rem",
+        fontSize: "0.8125rem",
         fontWeight: 900,
-        textTransform: "uppercase",
-        letterSpacing: "0.06em",
-        color: dotClass === "ok" ? "#4edea3" : dotClass === "warn" ? "#f59e0b" : "#f43f5e",
+        color: dotClass === "ok" ? "var(--green)" : dotClass === "warn" ? "var(--amber)" : "var(--red)",
       }}>
         {statusText}
       </span>
@@ -101,26 +99,26 @@ export default function AdminSystemHealth() {
               {logs.map((log) => (
                 <tr key={log.id}>
                   <td>{new Date(log.created_at).toLocaleDateString("tr-TR")}</td>
-                  <td style={{ fontSize: "0.68rem" }}>{log.user_id?.slice(0, 8)}…</td>
+                  <td style={{ fontSize: "0.8125rem" }}>{log.user_id?.slice(0, 8)}…</td>
                   <td>{log.type}</td>
                   <td>
-                    <span style={{ color: log.email_sent ? "#4edea3" : "#86948a" }}>
+                    <span style={{ color: log.email_sent ? "var(--green)" : "var(--muted)" }}>
                       {log.email_sent ? "✓" : "—"}
                     </span>
                   </td>
                   <td>
-                    <span style={{ color: log.sms_sent ? "#4edea3" : "#86948a" }}>
+                    <span style={{ color: log.sms_sent ? "var(--green)" : "var(--muted)" }}>
                       {log.sms_sent ? "✓" : "—"}
                     </span>
                   </td>
-                  <td style={{ color: "#f43f5e", fontSize: "0.7rem" }}>
+                  <td style={{ color: "var(--red)", fontSize: "0.875rem" }}>
                     {log.email_error || log.sms_error || "—"}
                   </td>
                 </tr>
               ))}
               {logs.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: "center", color: "#86948a", padding: "2rem" }}>
+                  <td colSpan={6} style={{ textAlign: "center", color: "var(--muted)", padding: "2rem" }}>
                     Henüz bildirim logu yok
                   </td>
                 </tr>

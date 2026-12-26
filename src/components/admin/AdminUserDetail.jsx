@@ -76,7 +76,7 @@ export default function AdminUserDetail({ user, adminId, onClose, onRoleChange, 
             </div>
             <div className="admin-detail-row">
               <span className="admin-detail-label">Kullanıcı ID</span>
-              <span className="admin-detail-value" style={{ fontSize: "0.7rem" }}>{user.user_id}</span>
+              <span className="admin-detail-value" style={{ fontSize: "0.875rem" }}>{user.user_id}</span>
             </div>
             <div className="admin-detail-row">
               <span className="admin-detail-label">Katılım</span>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
-import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, btnDanger, PALETTE } from "../../constants/theme"
+import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, btnDanger, PALETTE, tint } from "../../constants/theme"
 import { today, TRY } from "../../utils/helpers"
 
 const emptyDebtForm = {
@@ -124,17 +124,17 @@ export default function DebtTracker({
                   style={{
                     flex: 1,
                     padding: "8px 10px",
-                    borderRadius: 8,
+                    borderRadius: 6,
                     border: `1px solid ${debtForm.direction === opt.value
-                      ? opt.value === "i_owe" ? "rgba(244,63,94,0.5)" : "rgba(78,222,163,0.5)"
+                      ? opt.value === "i_owe" ? "color-mix(in srgb, var(--tomato) 90%, transparent)" : "color-mix(in srgb, var(--mint) 90%, transparent)"
                       : S.border}`,
                     background: debtForm.direction === opt.value
-                      ? opt.value === "i_owe" ? "rgba(244,63,94,0.10)" : "rgba(78,222,163,0.10)"
-                      : "rgba(255,255,255,0.03)",
+                      ? opt.value === "i_owe" ? "color-mix(in srgb, var(--tomato) 18%, transparent)" : "color-mix(in srgb, var(--mint) 18%, transparent)"
+                      : "var(--wash)",
                     color: debtForm.direction === opt.value
                       ? opt.value === "i_owe" ? S.red : S.green
                       : S.muted,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 700,
                     cursor: "pointer",
                   }}
@@ -165,7 +165,7 @@ export default function DebtTracker({
                 onChange={(e) => setDebtForm((f) => ({ ...f, description: e.target.value }))}
               />
               <div>
-                <label style={{ fontSize: 11, color: S.muted, marginBottom: 4, display: "block" }}>
+                <label style={{ fontSize: 13, color: S.muted, marginBottom: 4, display: "block" }}>
                   Vade tarihi (isteğe bağlı)
                 </label>
                 <input
@@ -262,11 +262,11 @@ export default function DebtTracker({
                 style={{
                   ...btnGhost,
                   padding: "8px 16px",
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: tab === t.value ? 800 : 500,
-                  border: tab === t.value ? `1px solid ${S.green}55` : `1px solid ${S.border}`,
+                  border: tab === t.value ? `1px solid ${tint(S.green, 33)}` : `1px solid ${S.border}`,
                   color: tab === t.value ? S.green : S.sub,
-                  background: tab === t.value ? "rgba(78,222,163,0.08)" : "rgba(255,255,255,0.03)",
+                  background: tab === t.value ? "color-mix(in srgb, var(--mint) 14%, transparent)" : "var(--wash)",
                 }}
               >
                 {t.label}
@@ -280,7 +280,7 @@ export default function DebtTracker({
               <div style={{ fontWeight: 700, marginBottom: 6 }}>
                 {tab === "active" ? "Aktif borç kaydı yok" : "Kapanan borç yok"}
               </div>
-              <div style={{ color: S.muted, fontSize: 13 }}>
+              <div style={{ color: S.muted, fontSize: 15 }}>
                 {tab === "active" ? "Sol formu kullanarak yeni borç ekleyebilirsin." : "Kapanan borçlar burada görünür."}
               </div>
             </Card>
@@ -301,11 +301,11 @@ export default function DebtTracker({
                         style={{
                           width: 40,
                           height: 40,
-                          borderRadius: 10,
+                          borderRadius: 6,
                           background: debt.direction === "i_owe"
-                            ? "rgba(244,63,94,0.12)"
-                            : "rgba(78,222,163,0.12)",
-                          border: `1px solid ${debt.direction === "i_owe" ? "rgba(244,63,94,0.25)" : "rgba(78,222,163,0.25)"}`,
+                            ? "color-mix(in srgb, var(--tomato) 22%, transparent)"
+                            : "color-mix(in srgb, var(--mint) 22%, transparent)",
+                          border: `1px solid ${debt.direction === "i_owe" ? "color-mix(in srgb, var(--tomato) 45%, transparent)" : "color-mix(in srgb, var(--mint) 45%, transparent)"}`,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -318,14 +318,14 @@ export default function DebtTracker({
 
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2 }}>
-                          <span style={{ fontWeight: 800, fontSize: 14 }}>{debt.personName}</span>
+                          <span style={{ fontWeight: 800, fontSize: 16 }}>{debt.personName}</span>
                           <span
                             style={{
-                              fontSize: 10,
+                              fontSize: 13,
                               fontWeight: 700,
                               padding: "2px 7px",
                               borderRadius: 999,
-                              background: debt.direction === "i_owe" ? "rgba(244,63,94,0.1)" : "rgba(78,222,163,0.1)",
+                              background: debt.direction === "i_owe" ? "color-mix(in srgb, var(--tomato) 18%, transparent)" : "color-mix(in srgb, var(--mint) 18%, transparent)",
                               color: debt.direction === "i_owe" ? S.red : S.green,
                             }}
                           >
@@ -334,11 +334,11 @@ export default function DebtTracker({
                           {isOverdue && (
                             <span
                               style={{
-                                fontSize: 10,
+                                fontSize: 13,
                                 fontWeight: 700,
                                 padding: "2px 7px",
                                 borderRadius: 999,
-                                background: "rgba(245,158,11,0.12)",
+                                background: "color-mix(in srgb, var(--yellow) 22%, transparent)",
                                 color: S.amber,
                               }}
                             >
@@ -348,7 +348,7 @@ export default function DebtTracker({
                         </div>
 
                         {debt.description && (
-                          <div style={{ fontSize: 12, color: S.muted, marginBottom: 4 }}>{debt.description}</div>
+                          <div style={{ fontSize: 14, color: S.muted, marginBottom: 4 }}>{debt.description}</div>
                         )}
 
                         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -363,7 +363,7 @@ export default function DebtTracker({
                             {TRY(debt.amount)}
                           </span>
                           {paid > 0 && (
-                            <span style={{ fontSize: 11, color: S.muted }}>
+                            <span style={{ fontSize: 13, color: S.muted }}>
                               {TRY(paid)} ödendi · {TRY(remaining)} kalan
                             </span>
                           )}
@@ -375,7 +375,7 @@ export default function DebtTracker({
                               marginTop: 8,
                               height: 4,
                               borderRadius: 2,
-                              background: "rgba(255,255,255,0.07)",
+                              background: "var(--wash)",
                               overflow: "hidden",
                             }}
                           >
@@ -385,8 +385,8 @@ export default function DebtTracker({
                                 width: `${progress}%`,
                                 borderRadius: 2,
                                 background: debt.direction === "i_owe"
-                                  ? `linear-gradient(90deg, ${S.red}, #ff6b6b)`
-                                  : `linear-gradient(90deg, ${S.green}, ${S.cyan})`,
+                                  ? S.tomato
+                                  : S.mint,
                                 transition: "width 0.6s cubic-bezier(0.34,1.1,0.64,1)",
                               }}
                             />
@@ -394,7 +394,7 @@ export default function DebtTracker({
                         )}
 
                         {debt.dueDate && (
-                          <div style={{ fontSize: 11, color: isOverdue ? S.amber : S.muted, marginTop: 4 }}>
+                          <div style={{ fontSize: 13, color: isOverdue ? S.amber : S.muted, marginTop: 4 }}>
                             Vade: {new Date(debt.dueDate + "T12:00:00").toLocaleDateString("tr-TR")}
                           </div>
                         )}
@@ -408,7 +408,7 @@ export default function DebtTracker({
                               onClick={() => {
                                 setPaymentForm((f) => ({ ...f, debtId: debt.id }))
                               }}
-                              style={{ ...btnGhost, padding: "5px 10px", fontSize: 11 }}
+                              style={{ ...btnGhost, padding: "5px 10px", fontSize: 13 }}
                               title="Ödeme ekle"
                             >
                               Ödeme
@@ -418,10 +418,10 @@ export default function DebtTracker({
                               onClick={() => onSettleDebt(debt.id)}
                               style={{
                                 padding: "5px 10px",
-                                fontSize: 11,
-                                borderRadius: 8,
-                                border: "1px solid rgba(78,222,163,0.3)",
-                                background: "rgba(78,222,163,0.08)",
+                                fontSize: 13,
+                                borderRadius: 6,
+                                border: "1px solid color-mix(in srgb, var(--mint) 54%, transparent)",
+                                background: "color-mix(in srgb, var(--mint) 14%, transparent)",
                                 color: S.green,
                                 cursor: "pointer",
                                 fontWeight: 700,
@@ -433,7 +433,7 @@ export default function DebtTracker({
                             <button
                               type="button"
                               onClick={() => editDebt(debt)}
-                              style={{ ...btnGhost, padding: "5px 10px", fontSize: 11 }}
+                              style={{ ...btnGhost, padding: "5px 10px", fontSize: 13 }}
                             >
                               Düzenle
                             </button>
@@ -442,7 +442,7 @@ export default function DebtTracker({
                         <button
                           type="button"
                           onClick={() => onDeleteDebt(debt.id)}
-                          style={{ ...btnDanger, padding: "5px 10px", fontSize: 11 }}
+                          style={{ ...btnDanger, padding: "5px 10px", fontSize: 13 }}
                         >
                           Sil
                         </button>
@@ -458,7 +458,7 @@ export default function DebtTracker({
                             background: "none",
                             border: "none",
                             color: S.muted,
-                            fontSize: 11,
+                            fontSize: 13,
                             cursor: "pointer",
                             padding: "4px 0",
                             display: "flex",
@@ -487,7 +487,7 @@ export default function DebtTracker({
                                 style={{
                                   display: "flex",
                                   justifyContent: "space-between",
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   color: S.sub,
                                 }}
                               >

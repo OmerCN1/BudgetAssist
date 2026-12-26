@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Card from "../ui/Card"
 import EmptyState from "../ui/EmptyState"
 import FieldLabel from "../ui/FieldLabel"
-import { S, btnDanger, btnGhost, btnPrimary } from "../../constants/theme"
+import { S, btnDanger, btnGhost, btnPrimary, tint } from "../../constants/theme"
 import { TRY } from "../../utils/helpers"
 
 export default function Receipts({
@@ -113,7 +113,7 @@ export default function Receipts({
         style={{ display: "none" }}
       />
       {uploadError && (
-        <div style={{ background: `${S.red}18`, border: `1px solid ${S.red}55`, color: S.red, borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 8 }}>
+        <div style={{ background: tint(S.red, 9), border: `1px solid ${tint(S.red, 33)}`, color: S.red, borderRadius: 6, padding: "10px 14px", fontSize: 15, marginBottom: 8 }}>
           {uploadError}
         </div>
       )}
@@ -139,7 +139,7 @@ export default function Receipts({
             <div>
               <FieldLabel>Sepet Analizi</FieldLabel>
               <div style={{ color: S.text, fontWeight: 800, fontSize: 18 }}>{TRY(totalAmount)}</div>
-              <div style={{ color: S.muted, fontSize: 12, marginTop: 3 }}>
+              <div style={{ color: S.muted, fontSize: 14, marginTop: 3 }}>
                 Ortalama sepet: {TRY(itemInsights.avgBasket)} · {itemInsights.itemCount} ürün satırı
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function Receipts({
               <FieldLabel>En Çok Görünen Ürünler</FieldLabel>
               <div style={{ display: "grid", gap: 6 }}>
                 {itemInsights.topItems.slice(0, 3).map((item) => (
-                  <div key={item.key} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12 }}>
+                  <div key={item.key} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14 }}>
                     <span style={{ color: S.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</span>
                     <strong style={{ color: S.cyan }}>{item.count}x</strong>
                   </div>
@@ -158,9 +158,9 @@ export default function Receipts({
               <FieldLabel>Fiyat Hareketleri</FieldLabel>
               <div style={{ display: "grid", gap: 6 }}>
                 {itemInsights.priceMovers.length === 0 ? (
-                  <div style={{ color: S.muted, fontSize: 12 }}>Karşılaştırma için aynı üründen en az iki fiş gerekir.</div>
+                  <div style={{ color: S.muted, fontSize: 14 }}>Karşılaştırma için aynı üründen en az iki fiş gerekir.</div>
                 ) : itemInsights.priceMovers.slice(0, 3).map((item) => (
-                  <div key={item.key} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12 }}>
+                  <div key={item.key} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14 }}>
                     <span style={{ color: S.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</span>
                     <strong style={{ color: item.change >= 0 ? S.red : S.green }}>
                       {item.change >= 0 ? "+" : ""}%{Math.round(item.change)}
@@ -264,7 +264,7 @@ export default function Receipts({
                 <strong>Fiş Kalemleri</strong>
                 <div style={{ display: "grid", gap: 6, marginTop: 8 }}>
                   {preview.receipt.items.map((item) => (
-                    <div key={item.id || `${item.name}-${item.totalPrice}`} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto auto", gap: 10, fontSize: 12 }}>
+                    <div key={item.id || `${item.name}-${item.totalPrice}`} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto auto", gap: 10, fontSize: 14 }}>
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</span>
                       <span>{formatQty(item.quantity)} x {TRY(item.unitPrice)}</span>
                       <strong>{TRY(item.totalPrice)}</strong>

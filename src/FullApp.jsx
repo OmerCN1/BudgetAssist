@@ -41,11 +41,12 @@ import {
 import { loadAssetPortfolio, saveAsset, deleteAsset, saveAssetTransaction, recordAssetSnapshots } from "./services/assetService"
 import { loadStoredNotifications, markStoredNotificationRead } from "./services/notificationService"
 import PublicShell from "./components/auth/public/PublicShell"
-import { PALETTE, FONT_BODY, S, btnPrimary } from "./constants/theme"
+import { PALETTE, FONT_BODY, S, btnPrimary, tint } from "./constants/theme"
 import { today, sum } from "./utils/helpers"
 import { extractReceiptFieldsFromText, suggestCategory } from "./utils/categorySuggestions"
 import { buildNotifications } from "./utils/notifications"
 import { useTheme } from "./hooks/useTheme"
+import "./components/layout/panel.css"
 
 const Dashboard = lazy(() => import("./components/dashboard/Dashboard"))
 const Transactions = lazy(() => import("./components/transactions/Transactions"))
@@ -1041,7 +1042,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "60vh", gap: 12, textAlign: "center" }}>
           <span style={{ fontSize: 40 }}>🚫</span>
           <p style={{ color: S.red, fontWeight: 700, fontSize: 16, margin: 0 }}>Yetersiz yetki</p>
-          <p style={{ color: S.sub, fontSize: 13, margin: 0 }}>Bu sayfaya erişim için yönetici hesabı gerekiyor.</p>
+          <p style={{ color: S.sub, fontSize: 15, margin: 0 }}>Bu sayfaya erişim için yönetici hesabı gerekiyor.</p>
           <button style={btnPrimary} onClick={() => setView("dashboard")}>Geri Dön</button>
         </div>
       )
@@ -1059,7 +1060,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
   }
 
   return (
-    <div className="app-shell" style={{ fontFamily: FONT_BODY }}>
+    <div className="app-shell" data-view={view} style={{ fontFamily: FONT_BODY }}>
       <Header
         view={view}
         setView={setView}
@@ -1278,7 +1279,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
 function Status({ tone = "info", children }) {
   const color = tone === "error" ? S.red : tone === "success" ? S.green : S.sub
   return (
-    <div className="glass-card" style={{ border: `1px solid ${color}55`, background: `${color}12`, color, borderRadius: 8, padding: "11px 14px", fontSize: 12, marginBottom: 8 }}>
+    <div className="glass-card" style={{ border: `1px solid ${tint(color, 33)}`, background: tint(color, 7), color, borderRadius: 6, padding: "11px 14px", fontSize: 14, marginBottom: 8 }}>
       {children}
     </div>
   )
@@ -1289,7 +1290,7 @@ function ShellMessage({ title, text, compact = false }) {
     <div style={{ minHeight: compact ? "auto" : "100vh", display: "grid", placeItems: "center", background: compact ? "transparent" : S.bg, color: S.text, fontFamily: FONT_BODY, padding: compact ? 0 : 20 }}>
       <Card style={{ textAlign: "center", width: "100%", maxWidth: 420 }}>
         <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 6 }}>{title}</div>
-        <div style={{ color: S.muted, fontSize: 13, marginBottom: compact ? 0 : 14 }}>{text}</div>
+        <div style={{ color: S.muted, fontSize: 15, marginBottom: compact ? 0 : 14 }}>{text}</div>
         {!compact && <button style={{ ...btnPrimary, opacity: 0.75, cursor: "default" }}>Lütfen bekleyin</button>}
       </Card>
     </div>

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
-import { S, btnPrimary } from "../../constants/theme"
+import { btnPrimary } from "../../constants/theme"
 import { TRY } from "../../utils/helpers"
+import Barcode from "../auth/public/Barcode"
 
-const BRAND_LOGO_LIGHT_SRC = "/assets/ba_logo_black.svg"
-const BRAND_LOGO_DARK_SRC = "/assets/ba_logo_white.svg"
+const BRAND_LOGO_SRC = "/assets/ba_logo_white.svg"
 
 export default function Header({ view, setView, balance, notificationCount = 0, onAddTx, user, profile, onGetAvatarUrl, isAdmin, disabled, theme, toggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -16,7 +16,6 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
     .map((part) => part[0])
     .join("")
     .toUpperCase()
-  const brandLogoSrc = theme === "light" ? BRAND_LOGO_LIGHT_SRC : BRAND_LOGO_DARK_SRC
 
   useEffect(() => {
     let cancelled = false
@@ -77,7 +76,7 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
       >
         <img
           className="sidebar-logo sidebar-logo-mobile"
-          src={brandLogoSrc}
+          src={BRAND_LOGO_SRC}
           alt="BudgetAssist"
           style={{ width: 156, maxWidth: "62vw", height: 46, display: "block" }}
         />
@@ -122,7 +121,7 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
         >
           <img
             className="sidebar-logo"
-            src={brandLogoSrc}
+            src={BRAND_LOGO_SRC}
             alt="BudgetAssist"
             style={{ width: 176, maxWidth: "100%", height: 52, display: "block" }}
           />
@@ -137,42 +136,18 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
         </button>
       </div>
 
-      <div
-        className="glass-card sidebar-balance-card"
-        style={{
-          marginTop: 24,
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          borderLeft: `3px solid ${balance >= 0 ? S.green : S.red}`,
-          borderRadius: "0 8px 8px 0",
-        }}
-      >
-        <span
-          style={{
-            width: 8,
-            height: 8,
-            borderRadius: "50%",
-            background: balance >= 0 ? S.green : S.red,
-            boxShadow: `0 0 14px ${balance >= 0 ? S.green : S.red}`,
-            flexShrink: 0,
-          }}
-        />
-        <div className="sidebar-balance-copy" style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: S.muted, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>
-            Net Bakiye
-          </div>
-          <div
-            className="finance-number sidebar-balance-value"
-            style={{ fontWeight: 800, color: balance >= 0 ? S.green : S.red, whiteSpace: "nowrap" }}
-          >
+      <div className={`sidebar-balance-card${balance < 0 ? " is-negative" : ""}`}>
+        <div className="sidebar-balance-paper">
+          <span>Net Bakiye</span>
+          <strong className="sidebar-balance-value">
             {balance >= 0 ? "+" : ""}
             {TRY(balance)}
-          </div>
+          </strong>
+          <Barcode />
         </div>
       </div>
 
-      <nav className="luminous-nav" style={{ marginTop: "1.5rem" }}>
+      <nav className="luminous-nav">
         {NAV.map((t, i) => {
           const showGroupLabel = i === 0 || NAV[i - 1].group !== t.group
           return (
@@ -187,7 +162,6 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
                 <span
                   aria-hidden="true"
                   className="luminous-nav-icon"
-                  style={{ color: view === t.id ? S.green : S.muted }}
                 >
                   <NavIcon name={t.icon} />
                 </span>
@@ -245,6 +219,7 @@ export default function Header({ view, setView, balance, notificationCount = 0, 
         <button
           onClick={addTransaction}
           disabled={disabled}
+          className="sidebar-add-button"
           style={{
             ...btnPrimary,
             width: "100%",

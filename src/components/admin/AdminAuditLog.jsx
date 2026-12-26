@@ -52,7 +52,7 @@ export default function AdminAuditLog() {
             </option>
           ))}
         </select>
-        <span style={{ marginLeft: "auto", fontSize: "0.75rem", color: "#86948a" }}>
+        <span style={{ marginLeft: "auto", fontSize: "0.875rem", color: "var(--muted)" }}>
           {filtered.length} kayıt
         </span>
       </div>
@@ -84,23 +84,23 @@ export default function AdminAuditLog() {
                       minute: "2-digit",
                     })}
                   </td>
-                  <td style={{ fontSize: "0.68rem" }}>{log.admin_id?.slice(0, 8)}…</td>
+                  <td style={{ fontSize: "0.8125rem" }}>{log.admin_id?.slice(0, 8)}…</td>
                   <td>
-                    <span className="admin-badge-admin" style={{ fontSize: "0.6rem" }}>
+                    <span className="admin-badge-admin" style={{ fontSize: "0.8125rem" }}>
                       {ACTION_LABELS[log.action] || log.action}
                     </span>
                   </td>
-                  <td style={{ fontSize: "0.68rem" }}>
+                  <td style={{ fontSize: "0.8125rem" }}>
                     {log.target_user_id ? `${log.target_user_id.slice(0, 8)}…` : "—"}
                   </td>
-                  <td style={{ fontSize: "0.7rem", color: "#86948a" }}>
+                  <td style={{ fontSize: "0.875rem", color: "var(--muted)" }}>
                     {log.details ? JSON.stringify(log.details) : "—"}
                   </td>
                 </tr>
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: "center", color: "#86948a", padding: "2rem" }}>
+                  <td colSpan={5} style={{ textAlign: "center", color: "var(--muted)", padding: "2rem" }}>
                     Henüz audit logu yok
                   </td>
                 </tr>

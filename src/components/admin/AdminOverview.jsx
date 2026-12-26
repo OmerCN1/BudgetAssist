@@ -25,11 +25,11 @@ function StatCard({ label, value, sub }) {
 }
 
 const chartTooltipStyle = {
-  backgroundColor: "#0e1511",
-  border: "1px solid rgba(76,215,246,0.2)",
-  borderRadius: 8,
-  fontSize: 12,
-  color: "#dde4dd",
+  backgroundColor: "var(--ink)",
+  border: "1px solid color-mix(in srgb, var(--lilac) 36%, transparent)",
+  borderRadius: 6,
+  fontSize: 14,
+  color: "var(--text)",
 }
 
 export default function AdminOverview() {
@@ -103,21 +103,21 @@ export default function AdminOverview() {
           <div className="admin-chart-title">Kullanıcı Büyümesi (Son 12 Ay)</div>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={userGrowth} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(187,202,191,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
               <XAxis
                 dataKey="month"
-                tick={{ fill: "#86948a", fontSize: 10 }}
+                tick={{ fill: "var(--muted)", fontSize: 13 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                tick={{ fill: "#86948a", fontSize: 10 }}
+                tick={{ fill: "var(--muted)", fontSize: 13 }}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
               />
-              <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: "rgba(76,215,246,0.06)" }} />
-              <Bar dataKey="count" fill="#4cd7f6" radius={[4, 4, 0, 0]} name="Yeni Kullanıcı" />
+              <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: "color-mix(in srgb, var(--lilac) 11%, transparent)" }} />
+              <Bar dataKey="count" fill="var(--lilac)" radius={[4, 4, 0, 0]} name="Yeni Kullanıcı" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -126,21 +126,21 @@ export default function AdminOverview() {
           <div className="admin-chart-title">İşlem Hacmi (Son 12 Ay)</div>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={txByMonth} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(187,202,191,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
               <XAxis
                 dataKey="month"
-                tick={{ fill: "#86948a", fontSize: 10 }}
+                tick={{ fill: "var(--muted)", fontSize: 13 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                tick={{ fill: "#86948a", fontSize: 10 }}
+                tick={{ fill: "var(--muted)", fontSize: 13 }}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
               />
-              <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: "rgba(76,215,246,0.06)" }} />
-              <Bar dataKey="count" fill="#4edea3" radius={[4, 4, 0, 0]} name="İşlem" />
+              <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: "color-mix(in srgb, var(--lilac) 11%, transparent)" }} />
+              <Bar dataKey="count" fill="var(--mint)" radius={[4, 4, 0, 0]} name="İşlem" />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -101,7 +101,7 @@ export default function AdminUsers({ adminId }) {
             Temizle
           </button>
         )}
-        <span style={{ marginLeft: "auto", fontSize: "0.75rem", color: "#86948a" }}>
+        <span style={{ marginLeft: "auto", fontSize: "0.875rem", color: "var(--muted)" }}>
           {filtered.length} sonuç
         </span>
       </div>
@@ -120,8 +120,8 @@ export default function AdminUsers({ adminId }) {
           <tbody>
             {filtered.map((u) => (
               <tr key={u.user_id} onClick={() => handleRowClick(u)}>
-                <td style={{ color: "#dde4dd", fontFamily: "Plus Jakarta Sans, sans-serif" }}>
-                  {u.display_name || <span style={{ color: "#86948a" }}>—</span>}
+                <td style={{ color: "var(--text)", fontFamily: "Plus Jakarta Sans, sans-serif" }}>
+                  {u.display_name || <span style={{ color: "var(--muted)" }}>—</span>}
                 </td>
                 <td>{maskEmail(u.email)}</td>
                 <td>
@@ -138,7 +138,7 @@ export default function AdminUsers({ adminId }) {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} style={{ textAlign: "center", color: "#86948a", padding: "2rem" }}>
+                <td colSpan={5} style={{ textAlign: "center", color: "var(--muted)", padding: "2rem" }}>
                   Sonuç bulunamadı
                 </td>
               </tr>
