@@ -16,6 +16,9 @@
     "test:scripts": "node --test scripts/tests/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "@fontsource-variable/spline-sans-mono": "^6.0.0",
     "@supabase/supabase-js": "^2.104.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
