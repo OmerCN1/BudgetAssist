@@ -40,6 +40,7 @@ import {
 } from "./services/budgetService"
 import { loadAssetPortfolio, saveAsset, deleteAsset, saveAssetTransaction, recordAssetSnapshots } from "./services/assetService"
 import { loadStoredNotifications, markStoredNotificationRead } from "./services/notificationService"
+import PublicShell from "./components/auth/public/PublicShell"
 import { PALETTE, FONT_BODY, S, btnPrimary } from "./constants/theme"
 import { today, sum } from "./utils/helpers"
 import { extractReceiptFieldsFromText, suggestCategory } from "./utils/categorySuggestions"
@@ -1008,7 +1009,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
   }
 
   if (authLoading) {
-    return <ShellMessage title="Oturum kontrol ediliyor" text="BudgetAssist hazırlanıyor..." />
+    return <PublicShell title="Oturum kontrol ediliyor" text="BudgetAssist hazırlanıyor..." />
   }
 
   if (isBanned) {
@@ -1022,14 +1023,13 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
 
   if (!user) {
     return (
-      <Suspense fallback={<ShellMessage title="Ekran yükleniyor" text="Giriş ekranı hazırlanıyor." />}>
+      <Suspense fallback={<PublicShell title="BudgetAssist" text="Giriş ekranı hazırlanıyor." />}>
         <AuthScreen
           isConfigured={isConfigured}
           initialMode={authMode}
           onBackLanding={onBackLanding}
           onOpenPage={onOpenPage}
           language={language}
-          theme={theme}
         />
       </Suspense>
     )

@@ -1,46 +1,14 @@
 import { useEffect, useRef, useState } from "react"
+import Barcode from "../public/Barcode"
+import { usePrint } from "../public/usePrint"
 import { ITEMS, MONTHS, SALARY, money, spentIn, prefersReducedMotion } from "./data"
-
-// Termal yazıcı gibi satır satır ilerleyen easing: her satırda kısa bir çekiş, sonra duraklama.
-const LINES = 22
-const PRINT_EASING = `linear(0, ${Array.from({ length: LINES }, (_, i) => {
-  const value = ((i + 1) / LINES).toFixed(4)
-  return `${value} ${(((i + 0.45) / LINES) * 100).toFixed(2)}%, ${value} ${(((i + 1) / LINES) * 100).toFixed(2)}%`
-}).join(", ")})`
-
-const Barcode = () => (
-  <svg className="ld-barcode" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">
-    {Array.from({ length: 50 }, (_, i) => (
-      <rect key={i} x={i * 4} width={[1, 2.6, 1.6, 3][(i * 7 + (i % 5)) % 4]} height="34" />
-    ))}
-  </svg>
-)
 
 export default function Receipt({ t, language }) {
   const [month, setMonth] = useState(0)
-  const [printing, setPrinting] = useState(true)
   const paperRef = useRef(null)
   const swingRef = useRef(null)
+  const printing = usePrint(paperRef, month, { delay: month === 0 ? 250 : 0 })
   const spent = spentIn(month)
-
-  useEffect(() => {
-    const paper = paperRef.current
-    if (!paper?.animate || prefersReducedMotion()) {
-      setPrinting(false)
-      return
-    }
-    setPrinting(true)
-    const frames = [{ transform: "translateY(-101%)" }, { transform: "translateY(0)" }]
-    const timing = { duration: 3000, delay: month === 0 ? 250 : 0, fill: "backwards" }
-    let animation
-    try {
-      animation = paper.animate(frames, { ...timing, easing: PRINT_EASING })
-    } catch {
-      animation = paper.animate(frames, { ...timing, easing: `steps(${LINES})` })
-    }
-    animation.onfinish = () => setPrinting(false)
-    return () => animation.cancel()
-  }, [month])
 
   // Kağıt, kaydırma hızına göre hafifçe sallanır.
   useEffect(() => {

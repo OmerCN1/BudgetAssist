@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, useEffect } from "react"
-import { S, FONT_BODY, btnPrimary } from "./constants/theme"
 import { getStoredLanguage, setStoredLanguage } from "./constants/language"
 import { useTheme } from "./hooks/useTheme"
+import PublicShell from "./components/auth/public/PublicShell"
 
 const LandingPage = lazy(() => import("./components/auth/LandingPage"))
 const PublicInfoPage = lazy(() => import("./components/auth/PublicInfoPage"))
@@ -10,9 +10,10 @@ const FullApp = lazy(() => import("./FullApp"))
 export default function App() {
   const [mode, setMode] = useState(() => window.location.pathname === "/admin" ? "full" : "landing") // "landing" | "info" | "full"
   const [infoPage, setInfoPage] = useState("")
+  const [landingSection, setLandingSection] = useState("")
   const [authMode, setAuthMode] = useState("login")
   const [language, setLanguage] = useState(getStoredLanguage)
-  const { theme } = useTheme()
+  useTheme() // kayıtlı temayı <html data-theme> üzerine uygular
 
   const changeLanguage = (nextLanguage) => {
     setLanguage(nextLanguage)
@@ -43,14 +44,15 @@ export default function App() {
   }, [])
 
   const openAuth = (mode) => { setAuthMode(mode); setMode("full") }
+  const openLanding = (section = "top") => { setLandingSection(section); setMode("landing") }
   const openPage = (page) => { setInfoPage(page); setMode("info") }
 
   if (mode === "full") {
     return (
-      <Suspense fallback={<ShellMessage title="BudgetAssist" text="Yükleniyor..." />}>
+      <Suspense fallback={<PublicShell title="BudgetAssist" text="Yükleniyor..." />}>
         <FullApp
           initialAuthMode={authMode}
-          onBackLanding={() => setMode("landing")}
+          onBackLanding={() => openLanding()}
           onOpenPage={openPage}
           language={language}
         />
@@ -60,43 +62,30 @@ export default function App() {
 
   if (mode === "info") {
     return (
-      <Suspense fallback={<ShellMessage title="Sayfa yükleniyor" text="Bilgi sayfası hazırlanıyor." />}>
+      <Suspense fallback={<PublicShell title="Sayfa yükleniyor" text="Bilgi sayfası hazırlanıyor." />}>
         <PublicInfoPage
           page={infoPage}
-          onBackLanding={() => setMode("landing")}
+          onBackLanding={openLanding}
           onLogin={() => openAuth("login")}
           onSignup={() => openAuth("signup")}
           onOpenPage={openPage}
           language={language}
           onLanguageChange={changeLanguage}
-          theme={theme}
         />
       </Suspense>
     )
   }
 
   return (
-    <Suspense fallback={<ShellMessage title="BudgetAssist" text="Ana sayfa hazırlanıyor." />}>
+    <Suspense fallback={<PublicShell title="BudgetAssist" text="Ana sayfa hazırlanıyor." />}>
       <LandingPage
         onLogin={() => openAuth("login")}
         onSignup={() => openAuth("signup")}
         onOpenPage={openPage}
         language={language}
         onLanguageChange={changeLanguage}
-        theme={theme}
+        section={landingSection}
       />
     </Suspense>
-  )
-}
-
-function ShellMessage({ title, text }) {
-  return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: S.bg, color: S.text, fontFamily: FONT_BODY, padding: 20 }}>
-      <div style={{ textAlign: "center", background: S.card, border: `1px solid ${S.border}`, borderRadius: 16, padding: "28px 32px", width: "100%", maxWidth: 420 }}>
-        <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 6 }}>{title}</div>
-        <div style={{ color: S.muted, fontSize: 13, marginBottom: 14 }}>{text}</div>
-        <button style={{ ...btnPrimary, opacity: 0.75, cursor: "default" }}>Lütfen bekleyin</button>
-      </div>
-    </div>
   )
 }
