@@ -1,7 +1,39 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { LANGUAGE_OPTIONS } from "../../../constants/language"
 
 const LOGO = "/assets/ba_logo_black.svg"
+const BANDS = "main > section, .ld-info-more button, .ld-footer"
+
+const isDark = (color) => {
+  const [r, g, b] = color.match(/[\d.]+/g)?.map(Number) ?? [255, 255, 255]
+  return r * 0.299 + g * 0.587 + b * 0.114 < 90
+}
+
+// Menü şeffaf görünür: altından geçen bölümlerin rengi, tam sınırlarıyla menüye
+// boyanır. Gerçek şeffaflıkta kayan başlıklar menü yazılarının üstüne binerdi.
+function paintNav(nav) {
+  const box = nav.getBoundingClientRect()
+  const middle = box.top + box.height / 2
+  const layers = []
+  let base = ""
+  nav.parentElement.querySelectorAll(BANDS).forEach((band) => {
+    const rect = band.getBoundingClientRect()
+    if (rect.bottom <= box.top || rect.top >= box.bottom) return
+    const style = getComputedStyle(band)
+    // Alt bilginin yırtık kenarı önceki bölümün üstüne biner; düz kısmından başlat.
+    const overlap = Math.max(0, -(parseFloat(style.marginTop) || 0))
+    const top = Math.round(rect.top + overlap - box.top)
+    const height = Math.round(rect.bottom - box.top) - top
+    const color = /, 0\)$/.test(style.backgroundColor) ? "rgb(255, 255, 255)" : style.backgroundColor
+    layers.unshift(`linear-gradient(${color}, ${color}) ${Math.round(rect.left - box.left)}px ${top}px / ${Math.ceil(rect.width)}px ${height}px no-repeat`)
+    if (rect.top + overlap <= middle && rect.bottom > middle && (!base || rect.left <= box.left)) base = color
+  })
+  nav.style.background = layers.length ? `${layers.join(", ")}, var(--field)` : ""
+  if (base) nav.style.setProperty("--nav", base)
+  else nav.style.removeProperty("--nav")
+  // Sınıf değil nitelik: className React'e ait, menü açılınca silinirdi.
+  nav.toggleAttribute("data-dark", Boolean(base) && isDark(base))
+}
 
 function LanguageSwitch({ language, onChange, label }) {
   return (
@@ -20,12 +52,23 @@ export default function PublicNav({ t, language, onLanguageChange, onLogin, onSi
   const [menuOpen, setMenuOpen] = useState(false)
   const navRef = useRef(null)
 
-  useEffect(() => {
-    const onScroll = () => navRef.current?.classList.toggle("is-scrolled", window.scrollY > 12)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    let frame = 0
+    const paint = () => { frame = 0; paintNav(nav) }
+    const request = () => { if (!frame) frame = requestAnimationFrame(paint) }
+    paint()
+    const resize = new ResizeObserver(request)
+    resize.observe(nav.parentElement)
+    window.addEventListener("scroll", request, { passive: true })
+    window.addEventListener("resize", request)
+    return () => {
+      cancelAnimationFrame(frame)
+      resize.disconnect()
+      window.removeEventListener("scroll", request)
+      window.removeEventListener("resize", request)
+    }
+  }, [page])
 
   useEffect(() => {
     if (!menuOpen) return
