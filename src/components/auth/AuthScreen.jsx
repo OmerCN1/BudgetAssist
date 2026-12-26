@@ -1,28 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import { supabase } from "../../lib/supabase"
-import { FONT_BODY } from "../../constants/theme"
+import { prefersReducedMotion } from "./landing/data"
+import Barcode from "./public/Barcode"
+import { usePrint } from "./public/usePrint"
+import "./public/base.css"
+import "./public/auth.css"
 
-const BRAND_LOGO_LIGHT_SRC = "/assets/ba_logo_black.svg"
-const BRAND_LOGO_DARK_SRC = "/assets/ba_logo_white.svg"
-
-
-const IconUser = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-  </svg>
-)
-
-const IconMail = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 7 10-7" />
-  </svg>
-)
-
-const IconLock = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-  </svg>
-)
+const LOGO = "/assets/ba_logo_black.svg"
 
 const IconEye = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,80 +36,19 @@ const IconApple = () => (
   </svg>
 )
 
-const IconArrowLeft = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m15 18-6-6 6-6"/>
-  </svg>
-)
-
-const IconShield = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-  </svg>
-)
-
-const IconAssetsPanel = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 19V5" />
-    <path d="M4 19h16" />
-    <rect x="7" y="11" width="3" height="5" rx="0.8" />
-    <rect x="12" y="7" width="3" height="9" rx="0.8" />
-    <rect x="17" y="4" width="3" height="12" rx="0.8" />
-  </svg>
-)
-
-const IconAiCoach = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3v3" />
-    <path d="M5 12H3" />
-    <path d="M21 12h-2" />
-    <rect x="6" y="7" width="12" height="12" rx="4" />
-    <path d="M9.5 12h.01" />
-    <path d="M14.5 12h.01" />
-    <path d="M9.5 15.5h5" />
-  </svg>
-)
-
-const IconReceiptScan = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M7 3h10v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2V3z" />
-    <path d="M9 8h6" />
-    <path d="M9 12h6" />
-    <path d="M9 16h3" />
-  </svg>
-)
-
-const IconPortfolioTrend = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 18h16" />
-    <path d="M5 15l4-4 4 3 6-7" />
-    <path d="M15 7h4v4" />
-  </svg>
-)
-
-const FEATURES = [
-  { Icon: IconAssetsPanel, text: "Tüm varlıklarınızı tek panelden yönetin" },
-  { Icon: IconAiCoach, text: "Yapay zeka destekli finansal koçluk" },
-  { Icon: IconReceiptScan, text: "Fiş ve fatura tarama & kategorizasyon" },
-  { Icon: IconPortfolioTrend, text: "Gerçek zamanlı portföy analizi" },
-]
-
 const SOCIAL_PROVIDERS = [
   { id: "google", label: "Google", Icon: IconGoogle },
-  { id: "apple",  label: "Apple",  Icon: IconApple },
+  { id: "apple", label: "Apple", Icon: IconApple },
 ]
 
 const AUTH_TEXT = {
   tr: {
-    home: "Ana Sayfa",
-    panelTitleLine1: "Finansal özgürlüğünüzü",
-    panelTitleLine2: "keşfedin.",
-    panelSub: "Varlıklarınızı takip edin, harcamalarınızı analiz edin ve yapay zeka destekli önerilerle daha iyi finansal kararlar verin.",
-    panelBadge: "Eğitim amaçlı demo · Yalnızca test verileri kullanın",
-    loginTitle: "Tekrar hoş geldiniz",
-    signupTitle: "Hesap oluşturun",
-    loginSub: "Hesabınıza giriş yaparak devam edin.",
-    signupSub: "Dakikalar içinde ücretsiz hesabınızı açın.",
+    home: "Ana sayfaya dön",
+    panelBadge: "Eğitim amaçlı demodur. Yalnızca test verileri kullanın.",
+    loginTitle: ["Tekrar", "hoş geldiniz."],
+    signupTitle: ["Yeni ay,", "yeni fiş."],
+    loginSub: "Fişiniz kaldığı yerde duruyor. Giriş yapıp devam edin.",
+    signupSub: "Ücretsiz hesabınızı açın, ilk satırı yazın.",
     login: "Giriş Yap",
     signup: "Kayıt Ol",
     fullName: "Ad Soyad",
@@ -153,24 +76,15 @@ const AUTH_TEXT = {
     rateLimit: "Supabase e-posta gönderim limiti doldu. Biraz bekleyip tekrar deneyin.",
     invalidEmail: "E-posta adresi geçersiz görünüyor. Boşluk olmadığından emin olun.",
     invalidCredentials: "Geçersiz e-posta veya şifre. Lütfen bilgilerinizi kontrol edin.",
-    features: [
-      "Tüm varlıklarınızı tek panelden yönetin",
-      "Yapay zeka destekli finansal koçluk",
-      "Fiş ve fatura tarama & kategorizasyon",
-      "Gerçek zamanlı portföy analizi",
-    ],
     passwordLabels: ["Çok zayıf", "Zayıf", "Orta", "Güçlü", "Çok güçlü"],
   },
   en: {
-    home: "Home",
-    panelTitleLine1: "Discover your",
-    panelTitleLine2: "financial freedom.",
-    panelSub: "Track your assets, analyze spending, and make better financial decisions with AI-powered suggestions.",
-    panelBadge: "Educational demo · Use synthetic test data only",
-    loginTitle: "Welcome back",
-    signupTitle: "Create your account",
-    loginSub: "Log in to your account to continue.",
-    signupSub: "Open your free account in minutes.",
+    home: "Back to home",
+    panelBadge: "This is an educational demo. Use synthetic test data only.",
+    loginTitle: ["Welcome", "back."],
+    signupTitle: ["New month,", "new receipt."],
+    loginSub: "Your receipt is where you left it. Log in to carry on.",
+    signupSub: "Open a free account and write the first line.",
     login: "Log In",
     signup: "Sign Up",
     fullName: "Full Name",
@@ -198,12 +112,6 @@ const AUTH_TEXT = {
     rateLimit: "Supabase email rate limit has been reached. Please wait a bit and try again.",
     invalidEmail: "The email address looks invalid. Make sure it does not contain spaces.",
     invalidCredentials: "Invalid email or password. Please check your details.",
-    features: [
-      "Manage all your assets from one panel",
-      "AI-powered financial coaching",
-      "Receipt and invoice scanning & categorization",
-      "Real-time portfolio analysis",
-    ],
     passwordLabels: ["Very weak", "Weak", "Medium", "Strong", "Very strong"],
   },
 }
@@ -219,7 +127,7 @@ function getAuthErrorMessage(authError, labels) {
   return authError.message
 }
 
-export default function AuthScreen({ isConfigured, initialMode = "login", onBackLanding, onOpenPage, language = "tr", theme = "dark" }) {
+export default function AuthScreen({ isConfigured, initialMode = "login", onBackLanding, onOpenPage, language = "tr" }) {
   const [mode, setMode] = useState(initialMode)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -228,28 +136,44 @@ export default function AuthScreen({ isConfigured, initialMode = "login", onBack
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [animating, setAnimating] = useState(false)
-  const switchTimerRef = useRef(null)
+  const paperRef = useRef(null)
+  const retractRef = useRef(null)
+  const printing = usePrint(paperRef, mode, { duration: 1100, lines: 12 })
 
   const isSignup = mode === "signup"
-  const brandLogoSrc = theme === "light" ? BRAND_LOGO_LIGHT_SRC : BRAND_LOGO_DARK_SRC
   const copy = AUTH_TEXT[language] || AUTH_TEXT.tr
 
   useEffect(() => {
     setMode(initialMode)
   }, [initialMode])
 
-  useEffect(() => () => clearTimeout(switchTimerRef.current), [])
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" })
+    return () => retractRef.current?.cancel()
+  }, [])
 
+  // Kâğıt yazıcıya geri çekilir, sonra yeni form basılır.
   const switchMode = (newMode) => {
-    if (animating) return
-    setAnimating(true)
+    if (newMode === mode || retractRef.current) return
     setError("")
     setMessage("")
-    switchTimerRef.current = setTimeout(() => {
+    const paper = paperRef.current
+    if (!paper?.animate || prefersReducedMotion()) {
       setMode(newMode)
-      setAnimating(false)
-    }, 220)
+      return
+    }
+    const retract = paper.animate(
+      [{ transform: "translateY(0)" }, { transform: "translateY(-101%)" }],
+      { duration: 260, easing: "cubic-bezier(.6, 0, .9, .4)", fill: "forwards" },
+    )
+    retractRef.current = retract
+    retract.onfinish = () => {
+      setMode(newMode)
+      requestAnimationFrame(() => {
+        retract.cancel()
+        retractRef.current = null
+      })
+    }
   }
 
   const submit = async (event) => {
@@ -286,296 +210,107 @@ export default function AuthScreen({ isConfigured, initialMode = "login", onBack
     setMessage(isSignup ? copy.signupSuccess : copy.loginSuccess)
   }
 
+  const field = (id, label, input) => (
+    <div className="ld-field">
+      <label htmlFor={id}>{label}</label>
+      {input}
+    </div>
+  )
+
   return (
-    <div className="auth2-root" style={{ fontFamily: FONT_BODY }}>
-      {/* Left decorative panel */}
-      <div className="auth2-panel">
-        <button className="auth2-back-btn" onClick={onBackLanding} type="button">
-          <IconArrowLeft />
-          <span>{copy.home}</span>
-        </button>
-
-        <div className="auth2-panel-content">
-          <div className="auth2-brand">
-            <img className="public-brand-logo" src={brandLogoSrc} alt="BudgetAssist" />
-            
+    <div className={`ld ld-auth${isSignup ? " is-signup" : ""}`} lang={language}>
+      <div className="ld-wrap">
+        <div className="ld-auth-side">
+          <button type="button" className="ld-logo" onClick={onBackLanding} aria-label={`BudgetAssist, ${copy.home}`}><img src={LOGO} alt="" /></button>
+          <div className="ld-auth-title">
+            <h1 key={mode}>{(isSignup ? copy.signupTitle : copy.loginTitle).map((line, i) => <span key={i}><span style={{ "--i": i }}>{line}</span></span>)}</h1>
+            <p>{isSignup ? copy.signupSub : copy.loginSub}</p>
           </div>
-
-          <div className="auth2-panel-hero">
-            <h2 className="auth2-panel-title">
-              {copy.panelTitleLine1}<br />
-              <span>{copy.panelTitleLine2}</span>
-            </h2>
-            <p className="auth2-panel-sub">
-              {copy.panelSub}
-            </p>
-          </div>
-
-          <ul className="auth2-features">
-            {FEATURES.map((f, i) => (
-              <li key={i} className="auth2-feature-item" style={{ animationDelay: `${0.1 + i * 0.1}s` }}>
-                <span className="auth2-feature-icon"><f.Icon /></span>
-                <span>{copy.features[i] || f.text}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="auth2-panel-badge">
-            <IconShield />
-            <span>{copy.panelBadge}</span>
+          <div className="ld-auth-foot">
+            <p>{copy.panelBadge}</p>
+            <div>
+              <button type="button" onClick={onBackLanding}>{copy.home}</button>
+              <button type="button" onClick={() => onOpenPage("privacy")}>{copy.privacy}</button>
+              <button type="button" onClick={() => onOpenPage("terms")}>{copy.terms}</button>
+              <button type="button" onClick={() => onOpenPage("security")}>{copy.security}</button>
+            </div>
           </div>
         </div>
 
-        {/* Background orbs */}
-        <div className="auth2-orb auth2-orb-1" />
-        <div className="auth2-orb auth2-orb-2" />
-        <div className="auth2-orb auth2-orb-3" />
-      </div>
-
-      {/* Right form panel */}
-      <div className="auth2-form-side">
-        <div className="auth2-form-container">
-          {/* Mobile brand */}
-          <div className="auth2-mobile-brand">
-            <button className="auth2-back-btn-mobile" onClick={onBackLanding} type="button">
-              <IconArrowLeft />
-            </button>
-            <div className="auth2-brand">
-              <img className="public-brand-logo auth2-mobile-logo" src={brandLogoSrc} alt="BudgetAssist" />
+        <main className={`ld-printer${printing ? " is-printing" : ""}`}>
+          <div className="ld-printer-body">
+            <span className="ld-printer-led" aria-hidden="true" />
+            <div className="ld-auth-modes" role="group" aria-label={`${copy.login}, ${copy.signup}`}>
+              <button type="button" aria-pressed={!isSignup} onClick={() => switchMode("login")}>{copy.login}</button>
+              <button type="button" aria-pressed={isSignup} onClick={() => switchMode("signup")}>{copy.signup}</button>
             </div>
+            <span className="ld-printer-slot" aria-hidden="true" />
           </div>
-
-          <div className={`auth2-form-wrap ${animating ? "auth2-fade-out" : "auth2-fade-in"}`}>
-            {/* Header */}
-            <div className="auth2-form-header">
-              <h1 className="auth2-form-title">
-                {isSignup ? copy.signupTitle : copy.loginTitle}
-              </h1>
-              <p className="auth2-form-sub">
-                {isSignup ? copy.signupSub : copy.loginSub}
-              </p>
-            </div>
-
-            {/* Mode tabs */}
-            <div className="auth2-tabs">
-              <button
-                type="button"
-                className={`auth2-tab ${!isSignup ? "active" : ""}`}
-                onClick={() => switchMode("login")}
-              >
-                {copy.login}
-              </button>
-              <button
-                type="button"
-                className={`auth2-tab ${isSignup ? "active" : ""}`}
-                onClick={() => switchMode("signup")}
-              >
-                {copy.signup}
-              </button>
-            </div>
-
-            {!isConfigured ? (
-              <div className="auth2-warning">
-                {copy.configWarning} <code>.env.local</code> {copy.configWarningAction}{" "}
-                <code>VITE_SUPABASE_URL</code> {copy.and} <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>{" "}
-                {copy.configWarningValues}
-              </div>
-            ) : (
-              <form onSubmit={submit} className="auth2-form" noValidate>
-                {/* Display name — signup only */}
-                {isSignup && (
-                  <div className="auth2-field">
-                    <div className="auth2-input-group">
-                      <span className="auth2-input-icon">
-                        <IconUser />
-                      </span>
-                      <input
-                        className="auth2-input"
-                        type="text"
-                        id="displayName"
-                        value={displayName}
-                        onChange={(e) => setDisplayName(e.target.value)}
-                        placeholder=" "
-                        autoComplete="name"
-                      />
-                      <label className="auth2-float-label" htmlFor="displayName">
-                        {copy.fullName}
-                      </label>
-                    </div>
-                  </div>
-                )}
-
-                {/* Email */}
-                <div className="auth2-field">
-                  <div className="auth2-input-group">
-                    <span className="auth2-input-icon">
-                      <IconMail />
-                    </span>
-                    <input
-                      className="auth2-input"
-                      type="email"
-                      id="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder=" "
-                      required
-                      autoComplete="email"
-                    />
-                    <label className="auth2-float-label" htmlFor="email">
-                      {copy.email}
-                    </label>
-                  </div>
-                </div>
-
-                {/* Password */}
-                <div className="auth2-field">
-                  <div className="auth2-input-group">
-                    <span className="auth2-input-icon">
-                      <IconLock />
-                    </span>
-                    <input
-                      className="auth2-input"
-                      type={showPassword ? "text" : "password"}
-                      id="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder=" "
-                      minLength={6}
-                      required
-                      autoComplete={isSignup ? "new-password" : "current-password"}
-                    />
-                    <label className="auth2-float-label" htmlFor="password">
-                      {copy.password}
-                    </label>
-                    <button
-                      type="button"
-                      className="auth2-eye-btn"
-                      onClick={() => setShowPassword((v) => !v)}
-                      aria-label={showPassword ? copy.hidePassword : copy.showPassword}
-                    >
-                      {showPassword ? <IconEyeOff /> : <IconEye />}
-                    </button>
-                  </div>
-                  {!isSignup && (
-                    <div className="auth2-forgot-row">
-                      <button
-                        type="button"
-                        className="auth2-forgot-btn"
-                        onClick={() => setMessage(copy.forgotMessage)}
-                      >
-                        {copy.forgotPassword}
-                      </button>
-                    </div>
-                  )}
-                  {isSignup && password.length > 0 && (
-                    <PasswordStrength password={password} labels={copy.passwordLabels} />
-                  )}
-                </div>
-
-                {/* Feedback */}
-                {error && (
-                  <div className="auth2-alert auth2-alert-error">
-                    <span className="auth2-alert-dot" />
-                    {error}
-                  </div>
-                )}
-                {message && (
-                  <div className="auth2-alert auth2-alert-success">
-                    <span className="auth2-alert-dot" />
-                    {message}
-                  </div>
-                )}
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className={`auth2-submit-btn ${loading ? "loading" : ""}`}
-                >
-                  {loading ? (
-                    <span className="auth2-spinner" />
-                  ) : isSignup ? (
-                    copy.submitSignup
-                  ) : (
-                    copy.login
-                  )}
-                </button>
-
-                {/* Divider */}
-                <div className="auth2-divider">
-                  <span>{copy.divider}</span>
-                </div>
-
-                {/* Social */}
-                <div className="auth2-social-row">
-                  {SOCIAL_PROVIDERS.map(({ id, label, Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className="auth2-social-btn"
-                      onClick={() => setError(`${label} ${copy.socialDisabled}`)}
-                    >
-                      <Icon />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Switch mode */}
-                <p className="auth2-switch">
-                  {isSignup ? copy.hasAccount : copy.noAccount}
-                  {" "}
-                  <button
-                    type="button"
-                    className="auth2-switch-btn"
-                    onClick={() => switchMode(isSignup ? "login" : "signup")}
-                  >
-                    {isSignup ? copy.login : copy.submitSignup}
-                  </button>
+          <div className="ld-paper-clip">
+            <div className="ld-paper" ref={paperRef}>
+              {!isConfigured ? (
+                <p className="ld-note">
+                  {copy.configWarning} <code>.env.local</code> {copy.configWarningAction}{" "}
+                  <code>VITE_SUPABASE_URL</code> {copy.and} <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>{" "}
+                  {copy.configWarningValues}
                 </p>
-              </form>
-            )}
-          </div>
+              ) : (
+                <form onSubmit={submit} noValidate>
+                  {isSignup && field("displayName", copy.fullName,
+                    <input type="text" id="displayName" value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="name" />)}
 
-          <footer className="auth2-footer">
-            <a href="#privacy" onClick={(event) => { event.preventDefault(); onOpenPage("privacy") }}>{copy.privacy}</a>
-            <a href="#terms" onClick={(event) => { event.preventDefault(); onOpenPage("terms") }}>{copy.terms}</a>
-            <a href="#security" onClick={(event) => { event.preventDefault(); onOpenPage("security") }}>{copy.security}</a>
-            <span>© 2026 BudgetAssist</span>
-          </footer>
-        </div>
+                  {field("email", copy.email,
+                    <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />)}
+
+                  {field("password", copy.password,
+                    <>
+                      <input type={showPassword ? "text" : "password"} id="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required autoComplete={isSignup ? "new-password" : "current-password"} />
+                      <button type="button" className="ld-eye" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? copy.hidePassword : copy.showPassword}>
+                        {showPassword ? <IconEyeOff /> : <IconEye />}
+                      </button>
+                    </>)}
+
+                  {isSignup
+                    ? password.length > 0 && <PasswordStrength password={password} labels={copy.passwordLabels} />
+                    : <button type="button" className="ld-forgot" onClick={() => setMessage(copy.forgotMessage)}>{copy.forgotPassword}</button>}
+
+                  <div aria-live="polite">
+                    {error && <p className="ld-note auth2-alert-error">{error}</p>}
+                    {message && <p className="ld-note is-ok">{message}</p>}
+                  </div>
+
+                  <button type="submit" className="ld-button" disabled={loading} aria-busy={loading}>
+                    {isSignup ? copy.submitSignup : copy.login}
+                  </button>
+
+                  <div className="ld-or"><span>{copy.divider}</span></div>
+                  <div className="ld-social">
+                    {SOCIAL_PROVIDERS.map(({ id, label, Icon }) => (
+                      <button key={id} type="button" onClick={() => setError(`${label} ${copy.socialDisabled}`)}><Icon />{label}</button>
+                    ))}
+                  </div>
+
+                  <p className="ld-switch">
+                    {isSignup ? copy.hasAccount : copy.noAccount}{" "}
+                    <button type="button" onClick={() => switchMode(isSignup ? "login" : "signup")}>{isSignup ? copy.login : copy.signup}</button>
+                  </p>
+                </form>
+              )}
+              <Barcode />
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   )
 }
 
 function PasswordStrength({ password, labels }) {
-  const checks = [
-    password.length >= 8,
-    /[A-Z]/.test(password),
-    /[0-9]/.test(password),
-    /[^A-Za-z0-9]/.test(password),
-  ]
-  const score = checks.filter(Boolean).length
-  const colors = ["#f43f5e", "#f59e0b", "#f59e0b", "#4edea3", "#4edea3"]
-
+  const score = [password.length >= 8, /[A-Z]/.test(password), /[0-9]/.test(password), /[^A-Za-z0-9]/.test(password)].filter(Boolean).length
   return (
-    <div className="auth2-pw-strength">
-      <div className="auth2-pw-bars">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="auth2-pw-bar"
-            style={{
-              background: i < score ? colors[score] : "rgba(187,202,191,0.15)",
-              transition: "background 0.3s ease",
-            }}
-          />
-        ))}
-      </div>
-      <span className="auth2-pw-label" style={{ color: colors[score] }}>
-        {labels[score]}
-      </span>
+    <div className="ld-strength" data-score={score}>
+      {[0, 1, 2, 3].map((i) => <i key={i} className={i < score ? "is-on" : ""} />)}
+      <span>{labels[score]}</span>
     </div>
   )
 }

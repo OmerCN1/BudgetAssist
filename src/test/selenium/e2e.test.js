@@ -75,8 +75,8 @@ async function goToAuthPage(driver) {
   if (existing.length > 0) return
 
   // LandingPage'deki "Giriş Yap" butonunu bul ve tıkla
-  // Desktop nav: className="public-link-button"
-  // Hero section: inline style button
+  // Desktop nav: className="ld-login"
+  // Hero section: className="ld-text-link"
   const loginBtns = await driver.findElements(
     By.xpath("//button[normalize-space(.)='Giriş Yap']")
   )

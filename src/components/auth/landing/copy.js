@@ -58,8 +58,8 @@ export const COPY = {
         ["Kaynak kodu açık mı?", "Evet, MIT lisansıyla GitHub’da. İnceleyebilir, hata bildirebilir, katkı verebilirsiniz."],
       ],
     },
-    end: { title: ["Bu ayın fişini", "siz kesin."], cta: "Ücretsiz hesap oluştur", thanks: "Yine bekleriz" },
-    footer: { product: "Ürün", project: "Proje", info: "Bilgilendirme", about: "Hakkımızda", privacy: "Demo veri bilgilendirmesi", terms: "Demo kullanım koşulları", readme: "Kurulum ve testler", issues: "Geri bildirim", rights: "© 2026 BudgetAssist. MIT lisansı.", demo: "Eğitim amaçlı demo proje. Örnek veriler içerir." },
+    end: { title: ["Bu ayın fişini", "siz kesin."], cta: "Ücretsiz hesap oluştur" },
+    footer: { product: "Ürün", project: "Proje", info: "Bilgilendirme", about: "Hakkında ve iletişim", privacy: "Demo verileri", terms: "Kullanım koşulları", security: "Güvenlik", readme: "Kurulum ve testler", issues: "Geri bildirim", rights: "© 2026 BudgetAssist. Eğitim amaçlı demo proje, örnek veriler içerir.", thanks: "Yine bekleriz." },
   },
   en: {
     nav: { features: "Features", plans: "Plans", security: "Security", contact: "Contact", login: "Log In", signup: "Get Started", open: "Open menu", close: "Close menu", label: "Navigation", lang: "Language" },
@@ -120,7 +120,7 @@ export const COPY = {
         ["Is the source open?", "Yes, on GitHub under the MIT license. Read it, report bugs, contribute."],
       ],
     },
-    end: { title: ["Print this month’s", "receipt yourself."], cta: "Create a free account", thanks: "See you next month" },
-    footer: { product: "Product", project: "Project", info: "Information", about: "About", privacy: "Demo data notice", terms: "Demo terms of use", readme: "Setup and tests", issues: "Feedback", rights: "© 2026 BudgetAssist. MIT license.", demo: "Educational demo project. Contains sample data." },
+    end: { title: ["Print this month’s", "receipt yourself."], cta: "Create a free account" },
+    footer: { product: "Product", project: "Project", info: "Information", about: "About and contact", privacy: "Demo data", terms: "Terms of use", security: "Security", readme: "Setup and tests", issues: "Feedback", rights: "© 2026 BudgetAssist. Educational demo project with sample data.", thanks: "See you next month." },
   },
 }
