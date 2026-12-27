@@ -41,6 +41,7 @@ import {
 import { loadAssetPortfolio, saveAsset, deleteAsset, saveAssetTransaction, recordAssetSnapshots } from "./services/assetService"
 import { loadStoredNotifications, markStoredNotificationRead } from "./services/notificationService"
 import PublicShell from "./components/auth/public/PublicShell"
+import DemoBar from "./demo/DemoBar"
 import { PALETTE, FONT_BODY, S, btnPrimary } from "./constants/theme"
 import { today, sum } from "./utils/helpers"
 import { extractReceiptFieldsFromText, suggestCategory } from "./utils/categorySuggestions"
@@ -67,7 +68,7 @@ const Assets = lazy(() => import("./components/assets/Assets"))
 const CreditCards = lazy(() => import("./components/creditcards/CreditCards"))
 const AdminPanel = lazy(() => import("./components/admin/AdminPanel"))
 
-export default function FullApp({ initialAuthMode = "login", onBackLanding, onOpenPage, language = "tr" }) {
+export default function FullApp({ initialAuthMode = "login", onBackLanding, onOpenPage, onDemo, onExitDemo, language = "tr" }) {
   const { user, loading: authLoading, isAdmin, isBanned, isConfigured } = useAuth()
   const userId = user?.id || null
   const { theme, toggleTheme } = useTheme()
@@ -1029,6 +1030,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
           initialMode={authMode}
           onBackLanding={onBackLanding}
           onOpenPage={onOpenPage}
+          onDemo={onDemo}
           language={language}
         />
       </Suspense>
@@ -1077,6 +1079,7 @@ export default function FullApp({ initialAuthMode = "login", onBackLanding, onOp
 
       <main className="app-main">
         <div className="app-main-inner" key={view}>
+          {onExitDemo && <DemoBar language={language} onExit={onExitDemo} />}
           {(error || notice || actionLoading) && (
             <div style={{ marginBottom: 16 }}>
               {error && <Status tone="error">{error}</Status>}

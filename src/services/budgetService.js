@@ -1753,7 +1753,17 @@ export async function addDebtPayment(userId, payment) {
   return toDebtPayment(data)
 }
 
-function buildLocalCoachResponse(message, summary) {
+const LOCAL_COACH_NOTE = {
+  intro: "AI Edge Function henüz deploy edilmediği için yerel analiz modundayım.",
+  insight: {
+    type: "setup",
+    title: "AI Koç yerel modda",
+    body: "Groq destekli yanıt için Supabase Edge Function deploy edin ve GROQ_API_KEY secret ekleyin.",
+    severity: "warning",
+  },
+}
+
+export function buildLocalCoachResponse(message, summary, { intro, insight } = LOCAL_COACH_NOTE) {
   const totals = summary?.totals || { income: 0, expense: 0, net: 0 }
   const previous = summary?.previousMonthTotals || { expense: 0 }
   const topCategory = summary?.topExpenseCategories?.[0]
@@ -1765,7 +1775,7 @@ function buildLocalCoachResponse(message, summary) {
   const assetCount = summary?.assets?.count || 0
 
   const lines = [
-    "AI Edge Function henüz deploy edilmediği için yerel analiz modundayım.",
+    intro,
     `Bu ay net akışınız ${Math.round(totals.net).toLocaleString("tr-TR")} TL.`,
     `Toplam gideriniz ${Math.round(totals.expense).toLocaleString("tr-TR")} TL; geçen aya göre fark ${Math.round(totals.expense - previous.expense).toLocaleString("tr-TR")} TL.`,
   ]
@@ -1792,12 +1802,7 @@ function buildLocalCoachResponse(message, summary) {
   return {
     reply: lines.join("\n"),
     insights: [
-      {
-        type: "setup",
-        title: "AI Koç yerel modda",
-        body: "Groq destekli yanıt için Supabase Edge Function deploy edin ve GROQ_API_KEY secret ekleyin.",
-        severity: "warning",
-      },
+      insight,
       {
         type: "question",
         title: "Sorunuz kaydedildi",

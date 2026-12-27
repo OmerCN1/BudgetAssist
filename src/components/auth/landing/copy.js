@@ -4,6 +4,7 @@ export const COPY = {
     hero: {
       title: ["Maaş yattı.", "Nereye gitti?"],
       text: "BudgetAssist gelirinizi, giderinizi, kartlarınızı ve borçlarınızı tek yerde toplar. Ay sonunda tahmin yürütmez, dökümünü görürsünüz.",
+      demo: "Demoyu gez",
       cta: "Ücretsiz başla",
       note: "Eğitim amaçlı demo projedir, rakamlar örnektir. Lütfen gerçek finansal bilgilerinizi girmeyin.",
     },
@@ -66,6 +67,7 @@ export const COPY = {
     hero: {
       title: ["Payday came.", "Where did it go?"],
       text: "BudgetAssist keeps your income, spending, cards and debts in one place. At the end of the month you read the receipt instead of guessing.",
+      demo: "Try the demo",
       cta: "Start free",
       note: "This is an educational demo with sample figures. Please don’t enter real financial information.",
     },

@@ -63,6 +63,7 @@ const AUTH_TEXT = {
     socialDisabled: "girişi bu kurulumda etkin değil.",
     hasAccount: "Zaten hesabınız var mı?",
     noAccount: "Hesabınız yok mu?",
+    demo: "Hesap açmadan demoyu gezin",
     privacy: "Gizlilik",
     terms: "Kullanım Koşulları",
     security: "Güvenlik",
@@ -99,6 +100,7 @@ const AUTH_TEXT = {
     socialDisabled: "sign-in is not enabled in this setup.",
     hasAccount: "Already have an account?",
     noAccount: "Do not have an account?",
+    demo: "Try the demo without an account",
     privacy: "Privacy",
     terms: "Terms of Use",
     security: "Security",
@@ -127,7 +129,7 @@ function getAuthErrorMessage(authError, labels) {
   return authError.message
 }
 
-export default function AuthScreen({ isConfigured, initialMode = "login", onBackLanding, onOpenPage, language = "tr" }) {
+export default function AuthScreen({ isConfigured, initialMode = "login", onBackLanding, onOpenPage, onDemo, language = "tr" }) {
   const [mode, setMode] = useState(initialMode)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -296,6 +298,7 @@ export default function AuthScreen({ isConfigured, initialMode = "login", onBack
                   </p>
                 </form>
               )}
+              {onDemo && <p className="ld-switch"><button type="button" onClick={onDemo}>{copy.demo}</button></p>}
               <Barcode />
             </div>
           </div>

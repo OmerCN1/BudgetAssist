@@ -69,7 +69,7 @@ function Faq({ t, onOpenPage }) {
   )
 }
 
-export default function LandingPage({ onLogin, onSignup, onOpenPage, language = "tr", onLanguageChange, section }) {
+export default function LandingPage({ onLogin, onSignup, onDemo, onOpenPage, language = "tr", onLanguageChange, section }) {
   const t = COPY[language] ?? COPY.tr
   const rootRef = useRef(null)
 
@@ -102,8 +102,8 @@ export default function LandingPage({ onLogin, onSignup, onOpenPage, language = 
               <h1>{t.hero.title.map((line, i) => <span key={i}><span style={{ "--i": i }}>{line}</span></span>)}</h1>
               <p>{t.hero.text}</p>
               <div className="ld-actions">
-                <button type="button" className="ld-button" onClick={onSignup}>{t.hero.cta}</button>
-                <button type="button" className="ld-text-link" onClick={onLogin}>{t.nav.login}</button>
+                <button type="button" className="ld-button" onClick={onDemo}>{t.hero.demo}</button>
+                <button type="button" className="ld-text-link" onClick={onSignup}>{t.hero.cta}</button>
               </div>
               <p className="ld-small">{t.hero.note}</p>
             </div>
