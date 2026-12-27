@@ -50,17 +50,17 @@ export default function AdminPanel({ user, isAdmin, loading, setView }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: "0.7rem",
+            fontSize: "0.875rem",
             fontWeight: 900,
             flexShrink: 0,
           }}>
             <span style={{ color: "#1B3A6B" }}>B</span><span style={{ color: "#22B573" }}>A</span>
           </div>
           <div>
-            <div style={{ fontSize: "0.75rem", fontWeight: 800, color: "#dde4dd", lineHeight: 1 }}>
+            <div style={{ fontSize: "0.875rem", fontWeight: 800, color: "var(--text)", lineHeight: 1 }}>
               Admin Console
             </div>
-            <div style={{ fontSize: "0.6rem", color: "#86948a", marginTop: 2 }}>BudgetAssist</div>
+            <div style={{ fontSize: "0.8125rem", color: "var(--muted)", marginTop: 2 }}>BudgetAssist</div>
           </div>
         </div>
 
@@ -77,7 +77,7 @@ export default function AdminPanel({ user, isAdmin, loading, setView }) {
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginLeft: "auto" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "#86948a", fontSize: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--muted)", fontSize: "0.875rem" }}>
             <ShieldIcon />
             <span>{user?.email}</span>
           </div>

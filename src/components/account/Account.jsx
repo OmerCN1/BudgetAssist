@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
 import { supabase } from "../../lib/supabase"
-import { S, FONT_BODY, FONT_MONO, inputStyle, btnGhost, btnPrimary } from "../../constants/theme"
+import { S, FONT_BODY, FONT_MONO, inputStyle, btnGhost, btnPrimary, tint } from "../../constants/theme"
 import { TRY } from "../../utils/helpers"
 import { sendNotification, loadNotificationLogs } from "../../services/notificationService"
 
@@ -423,7 +423,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                   type="button"
                   onClick={twoFactor ? disableMfa : startMfaEnroll}
                   disabled={securityLoading}
-                  style={{ ...btnGhost, padding: "8px 12px", fontSize: 12 }}
+                  style={{ ...btnGhost, padding: "8px 12px", fontSize: 14 }}
                 >
                   {securityLoading ? "Kontrol" : twoFactor ? "Kapat" : "Etkinleştir"}
                 </button>
@@ -438,7 +438,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                       {mfaEnroll.totp?.qr_code && <QrCodeBox value={mfaEnroll.totp.qr_code} />}
                       {mfaEnroll.totp?.uri && (
                         <details style={{ marginTop: 10 }}>
-                          <summary style={{ color: S.muted, cursor: "pointer", fontSize: 12 }}>Manuel kurulum anahtarı</summary>
+                          <summary style={{ color: S.muted, cursor: "pointer", fontSize: 14 }}>Manuel kurulum anahtarı</summary>
                           <small
                             style={{
                               display: "block",
@@ -446,7 +446,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                               maxWidth: 360,
                               color: S.sub,
                               fontFamily: FONT_MONO,
-                              fontSize: 10,
+                              fontSize: 13,
                               lineHeight: 1.5,
                               wordBreak: "break-all",
                             }}
@@ -488,7 +488,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
               ].map((bank) => (
                 <div className="account-bank-card" key={bank.name}>
                   <div>
-                    <span style={{ background: `${bank.color}20`, color: bank.color }}>{bank.letter}</span>
+                    <span style={{ background: tint(bank.color, 13), color: bank.color }}>{bank.letter}</span>
                     <div>
                       <strong>{bank.name}</strong>
                       <small style={{ color: bank.color }}>{bank.status}</small>
@@ -566,7 +566,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                   placeholder="+905xxxxxxxxx"
                   style={{ ...inputStyle, width: "100%", boxSizing: "border-box" }}
                 />
-                <small style={{ color: S.sub, fontSize: 12, marginTop: 4, display: "block" }}>
+                <small style={{ color: S.sub, fontSize: 14, marginTop: 4, display: "block" }}>
                   Uluslararası format: +90 ile başlayan Türkiye numaraları
                 </small>
               </div>
@@ -576,7 +576,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                 type="button"
                 onClick={() => triggerNotification("alert")}
                 disabled={sendingNotif}
-                style={{ ...btnPrimary, opacity: sendingNotif ? 0.7 : 1, fontSize: 13, padding: "8px 14px" }}
+                style={{ ...btnPrimary, opacity: sendingNotif ? 0.7 : 1, fontSize: 15, padding: "8px 14px" }}
               >
                 {sendingNotif ? "Gönderiliyor…" : "Uyarı Gönder"}
               </button>
@@ -584,14 +584,14 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                 type="button"
                 onClick={() => triggerNotification("weekly")}
                 disabled={sendingNotif}
-                style={{ ...btnGhost, fontSize: 13, padding: "8px 14px" }}
+                style={{ ...btnGhost, fontSize: 15, padding: "8px 14px" }}
               >
                 Haftalık Özet Gönder
               </button>
               <button
                 type="button"
                 onClick={fetchLogs}
-                style={{ ...btnGhost, fontSize: 13, padding: "8px 14px" }}
+                style={{ ...btnGhost, fontSize: 15, padding: "8px 14px" }}
               >
                 Gönderim Geçmişi
               </button>
@@ -601,7 +601,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                 <FieldLabel>Son Gönderimler</FieldLabel>
                 <div style={{ display: "grid", gap: 6 }}>
                   {notifLogs.slice(0, 8).map((log) => (
-                    <div key={log.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px", background: S.surface2 || "#f9f9f9", borderRadius: 8, fontSize: 13 }}>
+                    <div key={log.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px", background: S.surface2 || "#f9f9f9", borderRadius: 6, fontSize: 15 }}>
                       <div>
                         <span style={{ fontWeight: 700, color: log.type === "weekly" ? S.cyan : S.amber }}>
                           {log.type === "weekly" ? "Haftalık Özet" : "Uyarı"}
@@ -611,10 +611,10 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
                         </span>
                       </div>
                       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                        {log.email_sent && <span style={{ color: S.green, fontSize: 11 }}>✓ E-posta</span>}
-                        {log.sms_sent && <span style={{ color: S.green, fontSize: 11 }}>✓ SMS</span>}
-                        {!log.email_sent && !log.sms_sent && <span style={{ color: S.sub, fontSize: 11 }}>Gönderilmedi</span>}
-                        <span style={{ color: S.muted, fontSize: 11 }}>
+                        {log.email_sent && <span style={{ color: S.green, fontSize: 13 }}>✓ E-posta</span>}
+                        {log.sms_sent && <span style={{ color: S.green, fontSize: 13 }}>✓ SMS</span>}
+                        {!log.email_sent && !log.sms_sent && <span style={{ color: S.sub, fontSize: 13 }}>Gönderilmedi</span>}
+                        <span style={{ color: S.muted, fontSize: 13 }}>
                           {new Date(log.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
@@ -624,7 +624,7 @@ export default function Account({ user, profile, txs, cats, balance, subscriptio
               </div>
             )}
             {showLogs && notifLogs.length === 0 && (
-              <p style={{ color: S.sub, fontSize: 13, marginTop: 12 }}>Henüz bildirim gönderilmemiş.</p>
+              <p style={{ color: S.sub, fontSize: 15, marginTop: 12 }}>Henüz bildirim gönderilmemiş.</p>
             )}
           </Card>
         </div>
@@ -692,7 +692,7 @@ function QrCodeBox({ value }) {
         height: 180,
         marginTop: 12,
         background: "#fff",
-        borderRadius: 10,
+        borderRadius: 6,
         padding: 10,
         display: "grid",
         placeItems: "center",

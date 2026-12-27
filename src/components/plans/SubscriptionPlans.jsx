@@ -98,7 +98,7 @@ export default function SubscriptionPlans({ subscription, onPlanChange, onBackAc
       </section>
 
       {(message || error) && (
-        <section className="plans-summary-row" style={{ borderColor: error ? "rgba(244,63,94,0.35)" : undefined }}>
+        <section className="plans-summary-row" style={{ borderColor: error ? "color-mix(in srgb, var(--tomato) 63%, transparent)" : undefined }}>
           <div>
             <strong>{error ? "Plan güncellenemedi" : "Plan güncellendi"}</strong>
             <span>{error || message}</span>

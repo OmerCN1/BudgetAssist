@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react"
 
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
-import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, PALETTE } from "../../constants/theme"
+import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, PALETTE, tint } from "../../constants/theme"
 import { today, TRY } from "../../utils/helpers"
 
 const emptyGoalForm = {
@@ -47,7 +47,7 @@ export default function Goals({
     note: "",
   })
 
-  const CONFETTI_COLORS = ["#34d399", "#f59e0b", "#06b6d4", "#a78bfa", "#f472b6", "#fb923c", "#4ade80", "#facc15"]
+  const CONFETTI_COLORS = ["#45d69b", "#ff5c3e", "#cbb8ff", "#ffd23f"]
 
   const completedRef = useRef(new Set(
     (() => { try { return JSON.parse(localStorage.getItem("ba_celebrated_goals") || "[]") } catch { return [] } })()
@@ -187,14 +187,14 @@ export default function Goals({
           <div
             className="celebrate-modal"
             onClick={(e) => e.stopPropagation()}
-            style={{ position: "relative", zIndex: 10000, background: "var(--bf-card-bg)", border: `2px solid ${S.green}66`, borderRadius: 20, padding: "44px 56px", textAlign: "center", boxShadow: `0 0 80px ${S.green}44`, maxWidth: 380, width: "90%" }}
+            style={{ position: "relative", zIndex: 10000, background: "var(--bf-card-bg)", border: `2px solid ${tint(S.green, 40)}`, borderRadius: 20, padding: "44px 56px", textAlign: "center", boxShadow: `0 0 80px ${tint(S.green, 27)}`, maxWidth: 380, width: "90%" }}
           >
             <div style={{ fontSize: 64, marginBottom: 10 }}>🎉</div>
             <div style={{ color: S.green, fontWeight: 800, fontSize: 22, marginBottom: 8 }}>Tebrikler!</div>
             <div style={{ color: S.text, fontSize: 15, marginBottom: 28 }}>
               <strong style={{ color: S.green }}>"{celebrateGoal.name}"</strong> hedefine ulaştın!
             </div>
-            <button onClick={closeCelebration} style={{ ...btnPrimary, padding: "11px 32px", fontSize: 14 }}>
+            <button onClick={closeCelebration} style={{ ...btnPrimary, padding: "11px 32px", fontSize: 16 }}>
               Harika! 🚀
             </button>
           </div>
@@ -231,11 +231,11 @@ export default function Goals({
                   style={{
                     width: 28,
                     height: 28,
-                    borderRadius: 8,
+                    borderRadius: 6,
                     border: goalForm.color === color ? `2px solid ${S.text}` : `1px solid ${S.border}`,
                     background: color,
                     cursor: "pointer",
-                    boxShadow: goalForm.color === color ? `0 0 0 3px ${color}30` : "none",
+                    boxShadow: goalForm.color === color ? `0 0 0 3px ${tint(color, 19)}` : "none",
                   }}
                 />
               ))}
@@ -258,13 +258,13 @@ export default function Goals({
             <input type="date" value={contributionForm.date} onChange={(e) => setContributionForm((p) => ({ ...p, date: e.target.value }))} style={inputStyle} />
             <button onClick={saveContribution} style={btnGhost}>Ekle</button>
           </div>
-          <div style={{ color: S.muted, fontSize: 12, marginTop: 10 }}>
+          <div style={{ color: S.muted, fontSize: 14, marginTop: 10 }}>
             Toplam {contributions.length} katkı kaydı.
           </div>
           {recentContributions.length > 0 && (
             <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
               {recentContributions.map((item) => (
-                <div key={item.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, color: S.sub, fontSize: 12 }}>
+                <div key={item.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, color: S.sub, fontSize: 14 }}>
                   <span>{item.goalName} · {item.date}</span>
                   <span className="finance-number" style={{ color: S.green }}>{TRY(item.amount)}</span>
                 </div>
@@ -277,7 +277,7 @@ export default function Goals({
       {activeGoals.length === 0 ? (
         <Card style={{ textAlign: "center", padding: "2.5rem 2rem" }}>
           <div style={{ color: S.text, fontWeight: 700, marginBottom: 6 }}>Henüz birikim hedefi yok</div>
-          <div style={{ color: S.muted, fontSize: 13, marginBottom: 16 }}>Acil durum fonu, tatil veya borç kapatma gibi hedefler oluşturun.</div>
+          <div style={{ color: S.muted, fontSize: 15, marginBottom: 16 }}>Acil durum fonu, tatil veya borç kapatma gibi hedefler oluşturun.</div>
           <button onClick={() => setView("transactions")} style={btnPrimary}>İlk Hedefi Planla</button>
         </Card>
       ) : (
@@ -292,15 +292,15 @@ export default function Goals({
                 <div className="goal-card-head" style={{ display: "flex", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
                   <div>
                     <div style={{ color: S.text, fontWeight: 800, fontSize: 16 }}>{goal.name}</div>
-                    <div style={{ color: S.muted, fontSize: 11 }}>{goal.targetDate ? `${goal.targetDate} hedef tarihi` : "Esnek tarih"}</div>
+                    <div style={{ color: S.muted, fontSize: 13 }}>{goal.targetDate ? `${goal.targetDate} hedef tarihi` : "Esnek tarih"}</div>
                   </div>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                     <div style={{ color: S.green, fontFamily: FONT_MONO, fontWeight: 800, textAlign: "right" }}>{TRY(goal.currentAmount)} / {TRY(goal.targetAmount)}</div>
-                    <button onClick={() => editGoal(goal)} style={{ ...btnGhost, padding: "7px 9px", fontSize: 11 }}>Düzenle</button>
-                    <button onClick={() => deleteGoal(goal)} style={{ ...btnGhost, padding: "7px 9px", fontSize: 11, color: S.rose, borderColor: "rgba(244,63,94,0.28)" }}>Kaldır</button>
+                    <button onClick={() => editGoal(goal)} style={{ ...btnGhost, padding: "7px 9px", fontSize: 13 }}>Düzenle</button>
+                    <button onClick={() => deleteGoal(goal)} style={{ ...btnGhost, padding: "7px 9px", fontSize: 13, color: S.rose, borderColor: "color-mix(in srgb, var(--tomato) 50%, transparent)" }}>Kaldır</button>
                   </div>
                 </div>
-                <div style={{ background: "rgba(187,202,191,0.14)", borderRadius: 20, height: 10, overflow: "hidden" }}>
+                <div style={{ background: "var(--line)", borderRadius: 20, height: 10, overflow: "hidden" }}>
                   <div className="goal-progress-fill" style={{ width: `${pct}%`, height: "100%", background: goal.color, borderRadius: 20 }} />
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 8, marginTop: 12 }}>
@@ -310,9 +310,9 @@ export default function Goals({
                     { label: "Süre", value: daysLeft === null ? "Esnek" : `${daysLeft} gün` },
                     { label: "Aylık gerekli", value: monthlyNeeded > 0 ? TRY(monthlyNeeded) : "Hazır" },
                   ].map((item) => (
-                    <div key={item.label} style={{ border: `1px solid ${S.border}`, borderRadius: 8, padding: 10, background: "rgba(9,16,12,0.42)" }}>
-                      <div style={{ color: S.muted, fontSize: 10, fontWeight: 800, textTransform: "uppercase" }}>{item.label}</div>
-                      <div className="finance-number" style={{ color: S.text, fontSize: 12, fontWeight: 800, marginTop: 3 }}>{item.value}</div>
+                    <div key={item.label} style={{ border: `1px solid ${S.border}`, borderRadius: 6, padding: 10, background: "var(--wash)" }}>
+                      <div style={{ color: S.muted, fontSize: 13, fontWeight: 800 }}>{item.label}</div>
+                      <div className="finance-number" style={{ color: S.text, fontSize: 14, fontWeight: 800, marginTop: 3 }}>{item.value}</div>
                     </div>
                   ))}
                 </div>
@@ -332,11 +332,11 @@ export default function Goals({
               const over = spent > c.budget
               return (
                 <div key={c.id}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 5 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: 5 }}>
                     <span style={{ color: S.text }}>{c.name}</span>
                     <span style={{ color: over ? S.red : S.sub }}>{TRY(spent)} / {TRY(c.budget)}</span>
                   </div>
-                  <div style={{ background: "rgba(187,202,191,0.14)", borderRadius: 20, height: 8, overflow: "hidden" }}>
+                  <div style={{ background: "var(--line)", borderRadius: 20, height: 8, overflow: "hidden" }}>
                     <div className="goal-progress-fill" style={{ width: `${pct}%`, height: "100%", background: over ? S.red : c.color }} />
                   </div>
                 </div>

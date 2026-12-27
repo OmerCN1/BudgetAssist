@@ -1,12 +1,12 @@
 export const INIT_CATS = [
-  { id: "c1", name: "Maaş", color: "#4edea3", isIncome: true, budget: 0, icon: "💼" },
-  { id: "c2", name: "Ek Gelir", color: "#4cd7f6", isIncome: true, budget: 0, icon: "💰" },
-  { id: "c3", name: "Kira", color: "#ffb3af", isIncome: false, budget: 18500, icon: "🏠" },
-  { id: "c4", name: "Market", color: "#f59e0b", isIncome: false, budget: 9000, icon: "🛒" },
-  { id: "c5", name: "Ulaşım", color: "#acedff", isIncome: false, budget: 2800, icon: "🚌" },
-  { id: "c6", name: "Faturalar", color: "#4cd7f6", isIncome: false, budget: 4200, icon: "💡" },
-  { id: "c7", name: "Abonelikler", color: "#6ffbbe", isIncome: false, budget: 1800, icon: "📱" },
-  { id: "c8", name: "Sosyal", color: "#fc7c78", isIncome: false, budget: 3500, icon: "☕" },
+  { id: "c1", name: "Maaş", color: "#45d69b", isIncome: true, budget: 0, icon: "💼" },
+  { id: "c2", name: "Ek Gelir", color: "#8fd3ff", isIncome: true, budget: 0, icon: "💰" },
+  { id: "c3", name: "Kira", color: "#cbb8ff", isIncome: false, budget: 18500, icon: "🏠" },
+  { id: "c4", name: "Market", color: "#ff5c3e", isIncome: false, budget: 9000, icon: "🛒" },
+  { id: "c5", name: "Ulaşım", color: "#ffd23f", isIncome: false, budget: 2800, icon: "🚌" },
+  { id: "c6", name: "Faturalar", color: "#7a5cd6", isIncome: false, budget: 4200, icon: "💡" },
+  { id: "c7", name: "Abonelikler", color: "#ff9d6b", isIncome: false, budget: 1800, icon: "📱" },
+  { id: "c8", name: "Sosyal", color: "#2f8f6b", isIncome: false, budget: 3500, icon: "☕" },
 ]
 
 export const INIT_TXS = [
@@ -62,8 +62,8 @@ export const LEGACY_RECURRING_RULES = [
 ]
 
 export const INIT_GOALS = [
-  { id: "g1", name: "Acil durum fonu", targetAmount: 120000, currentAmount: 36000, targetDateOffsetMonths: 10, color: "#4edea3" },
-  { id: "g2", name: "Yaz tatili", targetAmount: 65000, currentAmount: 18500, targetDateOffsetMonths: 5, color: "#4cd7f6" },
+  { id: "g1", name: "Acil durum fonu", targetAmount: 120000, currentAmount: 36000, targetDateOffsetMonths: 10, color: "#45d69b" },
+  { id: "g2", name: "Yaz tatili", targetAmount: 65000, currentAmount: 18500, targetDateOffsetMonths: 5, color: "#ffd23f" },
 ]
 
 export const INIT_GOAL_CONTRIBUTIONS = [

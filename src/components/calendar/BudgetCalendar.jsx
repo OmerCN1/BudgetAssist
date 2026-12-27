@@ -108,7 +108,7 @@ export default function BudgetCalendar({ txs, cats, goals = [], recurringRules =
             <div className="budget-calendar-agenda">
               {agenda.map((event) => (
                 <button key={event.id} type="button" onClick={() => setView(event.targetView)}>
-                  <span style={{ borderColor: event.color, color: event.color }}>{event.date.slice(8, 10)}</span>
+                  <span style={{ borderColor: event.color }}>{event.date.slice(8, 10)}</span>
                   <strong>{event.title}</strong>
                   <small>{event.subtitle}</small>
                   {event.amount > 0 && (

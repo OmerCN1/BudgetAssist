@@ -1,0 +1,249 @@
+/* Panelin kabuğu: landing ve giriş sayfalarındaki market fişi dilini taşır.
+   Her ekranın bir alan rengi (--field) vardır; menüdeki seçili satır,
+   başlık bandı ve sayfa zemini aynı renkten gelir. */
+.app-shell { --field: var(--mint); --bg: color-mix(in srgb, var(--field) 13%, #fff); background: var(--bg); font-size: 16px; overflow-x: clip; }
+html[data-theme="dark"] .app-shell { --bg: #081a13; }
+.app-shell:is([data-view="transactions"], [data-view="calendar"], [data-view="assets"], [data-view="categories"]) { --field: var(--yellow); }
+.app-shell:is([data-view="reports"], [data-view="coach"], [data-view="plans"], [data-view="subscriptions"], [data-view="currency"]) { --field: var(--lilac); }
+.app-shell:is([data-view="receipts"], [data-view="debts"], [data-view="creditcards"]) { --field: var(--tomato); }
+
+.app-main { margin-left: 272px; padding: 0 clamp(16px, 2.6vw, 40px) 56px; }
+.app-main-inner { width: min(100%, 1280px); }
+.app-main-inner > div:first-child:not([class]) { position: relative; z-index: 2; padding-top: 16px; margin-bottom: 0 !important; }
+
+/* Başlık bandı: içerik sütunundan ekranın iki kenarına taşar */
+.page-header, .account-hero, .plans-hero, .budget-calendar-head, .app-shell .ai-chat-head { position: relative; padding-block: 34px 26px; margin-bottom: 26px; color: var(--ink); background: var(--field); box-shadow: 0 0 0 100vmax var(--field); clip-path: inset(-100vmax -100vmax 0); }
+.page-root .page-header { margin-bottom: 0; }
+.page-header { align-items: flex-end; }
+.page-kicker { display: none; }
+.app-shell :is(.page-title, .account-title-row h1, .plans-hero h1, .budget-calendar-head h1, .ai-chat-head h1) { font: 850 clamp(46px, 5vw, 76px)/.9 var(--font-display); letter-spacing: -.012em; color: inherit; text-wrap: balance; }
+.app-shell :is(.page-subtitle, .plans-hero p) { font-size: 17px; line-height: 1.4; margin-top: 12px; color: inherit; max-width: 38em; }
+/* Bant iki temada da canlı renktir, içindeki yazı ve düğmeler hep koyu kalır */
+.page-header, .account-hero, .plans-hero, .budget-calendar-head, .ai-chat-head { --text: var(--ink); --sub: var(--ink); --muted: var(--ink); --line-strong: var(--ink); --green: var(--ink); --button: var(--ink); --button-text: #fff; }
+
+/* Kartlar düz kâğıttır */
+.glass-card { background: var(--paper); border: 0; border-radius: 4px; }
+html[data-theme="dark"] .glass-card { box-shadow: inset 0 0 0 1px var(--line); }
+.glass-card .glass-card { background: var(--wash); box-shadow: none; }
+.app-shell :is(.chart-card-title, .account-section-title h2, .ai-side-title h2, .plans-comparison h2, .dashboard-card-title-row h2) { font: 800 27px/1 var(--font-display) !important; color: var(--text); }
+.app-shell .field-label { color: var(--text) !important; }
+.finance-number, .stat-bar-value { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+
+/* Özet rakamları tek bir fiş şeridinde, kesik çizgiyle ayrılır */
+.stat-bar { gap: 0; background: var(--paper); border-radius: 4px; overflow: hidden; }
+.stat-bar-item { border: 0; border-radius: 0; background: none; padding: 18px 22px; border-left: 2px dashed var(--line); margin-left: -2px; }
+.stat-bar-label { font-size: 15px; font-weight: 600; }
+.stat-bar-value, .account-stat-value { font: 850 34px/1 var(--font-display) !important; letter-spacing: 0; }
+
+/* Formlar */
+.app-shell :is(input, select, textarea):focus, .modal-overlay :is(input, select, textarea):focus, .admin-shell :is(input, select, textarea):focus { box-shadow: 3px 3px 0 var(--tomato) !important; outline: 0; }
+.app-shell button:hover:not(:disabled), .modal-overlay button:hover:not(:disabled) { opacity: .86; }
+.app-shell button[style*="--button"]:hover:not(:disabled), .modal-overlay button[style*="--button"]:hover:not(:disabled) { opacity: 1; transform: translate(-2px, -3px); box-shadow: 3px 3px 0 var(--tomato); }
+
+/* Pencere: yırtık kenarlı fiş */
+.modal-overlay { background: #0b2219c7; }
+html[data-theme="dark"] .modal-overlay { background: #000000b3; }
+html[data-theme="dark"] .modal-panel { background: #17382b; }
+.modal-panel { border-radius: 0; padding-bottom: 34px !important; box-shadow: none !important; --z: 14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) calc(var(--z) / 2) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; }
+.modal-panel .modal-title { font: 850 38px/1 var(--font-display) !important; }
+.modal-panel .modal-close-button { border: 0; background: none; color: var(--text); font-size: 30px !important; width: 44px !important; height: 44px !important; }
+.modal-actions { border-top: 2px dashed var(--line); padding-top: 16px; }
+
+/* Yan menü: koyu yazıcı gövdesi ve içinden çıkan bakiye fişi */
+.luminous-sidebar { width: 272px; padding: 18px 16px 16px; border: 0; background: var(--ink); color: #fff; }
+html[data-theme="dark"] .luminous-sidebar { background: #04100b; }
+.luminous-sidebar .sidebar-logo { width: 184px !important; height: auto !important; aspect-ratio: 3.1; margin-left: -8px; }
+.sidebar-balance-card { flex: none; min-height: 0; margin: 4px 0 0; padding: 0 8px; position: relative; }
+.sidebar-balance-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 9px; border-radius: 5px; background: #000; }
+.sidebar-balance-paper { position: relative; top: 4px; background: #fff; color: var(--ink); padding: 14px 14px 18px; --z: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) calc(var(--z) / 2) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) / 2) no-repeat; }
+.sidebar-balance-paper::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: linear-gradient(#0b221955, #0b221900); }
+.sidebar-balance-paper > span { font: 500 14px/1.2 var(--font-mono); letter-spacing: -.02em; }
+.sidebar-balance-paper .sidebar-balance-value { font: 850 36px/1 var(--font-display); white-space: nowrap; margin-top: 3px; }
+.is-negative .sidebar-balance-value { color: #c4321a; }
+.sidebar-balance-paper .ld-barcode { display: block; width: 100%; height: 14px; margin-top: 9px; fill: var(--ink); }
+.luminous-nav { display: block; margin-top: 18px; padding: 0; scrollbar-width: thin; scrollbar-color: #ffffff40 transparent; }
+.luminous-nav .nav-group-label { display: block; padding: 0 12px; margin: 12px 0 4px; font-size: 14px; font-weight: 600; color: #a9c4b8; }
+.luminous-nav > div:first-child .nav-group-label { margin-top: 0; }
+.luminous-nav-button, .luminous-nav-button:hover { min-height: 38px; gap: 11px; border: 0; border-radius: 6px; padding: 0 12px; color: #fff; background: none; font: 600 17px/1 var(--font-body); }
+.luminous-nav-button:hover { background: #ffffff1a; }
+.luminous-nav-button.is-active { background: var(--field); color: var(--ink); font-weight: 700; opacity: 1 !important; }
+.luminous-nav-button.is-active::before { content: none; }
+.luminous-sidebar .luminous-nav-icon { width: 20px; height: 20px; background: none !important; color: inherit !important; }
+.sidebar-footer { border-top: 2px dashed #ffffff40; margin-top: 10px; padding-top: 12px; }
+.luminous-sidebar :is(.sidebar-profile, .sidebar-profile-copy span) { color: #fff; }
+.luminous-sidebar .sidebar-profile:hover .sidebar-profile-copy span { color: var(--mint); }
+.luminous-sidebar .sidebar-profile-copy small { color: #a9c4b8; }
+.luminous-sidebar .sidebar-profile-avatar { background: var(--lilac); color: var(--ink); border-radius: 6px; }
+.luminous-sidebar :is(.theme-toggle-btn, .sidebar-notification-button) { width: 40px; height: 40px; border: 0; background: none; color: #fff; display: grid; place-items: center; }
+.luminous-sidebar :is(.theme-toggle-btn, .sidebar-notification-button):hover { background: #ffffff1a; }
+.luminous-sidebar .sidebar-notification-button.is-active { background: var(--field); color: var(--ink); }
+.luminous-sidebar .sidebar-notification-button > span { top: -2px; right: -2px; background: var(--tomato); color: var(--ink); font-size: 13px; }
+.sidebar-add-button { background: var(--mint) !important; border-color: var(--mint) !important; color: var(--ink) !important; min-height: 46px; }
+:is(.luminous-sidebar, .mobile-sidebar-trigger) :focus-visible { outline-color: var(--yellow); }
+
+/* Kart içi kutular yerine fiş satırları */
+.metric-inset-card, .metric-inset-card:hover, .mini-finance-row, .account-toggle-row, .account-action-row { background: none; border: 0; border-top: 2px dashed var(--line); border-radius: 0; }
+.dashboard-page .metric-inset-card { padding: 12px 0 4px; }
+.mini-finance-row, .account-toggle-row, .account-action-row { padding-inline: 0; }
+.mini-finance-list { gap: 0; }
+.budget-calendar-stats, .receipts-stat-grid, .dashboard-metrics-grid, .account-stat-grid, .creditcards-summary-grid { gap: 0 !important; background: var(--paper); border-radius: 4px; overflow: hidden; }
+.budget-calendar-stat, .receipts-stat, .dashboard-metric-card.glass-card, .account-stat-grid .glass-card, .creditcards-summary-grid > div { background: none !important; border: 0 !important; border-left: 2px dashed var(--line) !important; border-radius: 0 !important; box-shadow: none !important; margin-left: -2px; padding: 18px 22px !important; min-height: 0; }
+.budget-calendar-stat strong, .receipts-stat strong, .app-shell .dashboard-metric-value { font: 850 34px/1 var(--font-display) !important; letter-spacing: 0; }
+.app-shell .dashboard-metric-value { font-size: 44px !important; }
+.dashboard-metric-icon { border: 0; background: none; width: 24px; height: 24px; }
+.dashboard-metric-top .field-label { margin: 0 !important; }
+.app-icon-box { border: 0; }
+.creditcards-page { display: grid; }
+.creditcards-page .page-header { margin-bottom: 24px; }
+
+/* Seçim düğmeleri: seçili olan koyu */
+.period-filter-group, .plans-billing-toggle { background: none; border: 2px solid var(--ink); border-radius: 8px; padding: 0; gap: 0; overflow: hidden; }
+.app-shell .period-filter-group button, .app-shell .plans-billing-toggle button { white-space: nowrap; border: 0; border-radius: 0; min-height: 40px; padding: 0 14px; color: var(--ink); font: 700 15px/1 var(--font-body); }
+.app-shell .period-filter-group button.is-active, .app-shell .plans-billing-toggle button.is-active { background: var(--ink); color: #fff; }
+.plans-billing-toggle small { background: var(--yellow); color: var(--ink); }
+.receipts-toolbar button.is-active { background: var(--button); border-color: var(--button); color: var(--button-text); }
+.dashboard-primary-action, .dashboard-primary-action:hover { background: none; border: 2px solid var(--ink); min-height: 44px; font-size: 15px; }
+.dashboard-page .dash-ticker { height: 44px; border: 0; background: none; border-bottom: 2px dashed var(--line); border-radius: 0; padding: 0; }
+.dash-ticker-item { border: 0; padding-left: 0 !important; }
+
+/* Filtreler */
+.tx-filter-bar { background: var(--paper); border: 0; border-radius: 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 14px 12px; padding: 18px; }
+.tx-filter-field, .tx-filter-field > * { min-width: 0 !important; width: 100%; }
+
+.tx-filter-bar input[type="date"] { padding-inline: 8px !important; font-size: 15px !important; }
+.receipts-toolbar input { background: var(--paper); border: 2px solid var(--line-strong); border-radius: 6px; font-size: 16px; }
+.tx-mobile-card { background: none; }
+.tx-table-card { overflow-x: auto !important; }
+.tx-table-card :is(th, td:nth-child(2), td:nth-last-child(2), td:last-child) { white-space: nowrap; }
+
+/* Takvim: başlık kartın içinde olduğu için kartı saydamlaştırıp bandı taşırıyoruz */
+.budget-calendar-page > .glass-card:first-child { background: none; box-shadow: none; overflow: visible; padding: 0 !important; }
+.budget-calendar-page .budget-calendar-head { margin-bottom: 24px; align-items: flex-end; }
+.budget-calendar-head .field-label { display: none; }
+.budget-calendar-day, .budget-calendar-weekdays { background: none; }
+.budget-calendar-day.is-today { background: color-mix(in srgb, var(--field) 28%, transparent); }
+.budget-calendar-day.is-today .budget-calendar-day-number { background: var(--ink); color: #fff; }
+
+/* Koç */
+.ai-coach-page { padding-top: 24px; }
+.ai-chat-panel { background: var(--paper); border: 0; border-radius: 4px; }
+.app-shell .ai-chat-head { margin: 0; padding: 20px 24px; border: 0; box-shadow: none; clip-path: none; }
+.app-shell .ai-chat-head h1 { font-size: 46px; }
+.ai-chat-head .ai-coach-orb { background: var(--ink); color: #fff; }
+.ai-chat-head .ai-online-row, .ai-chat-head .ai-online-row b { color: var(--ink); }
+.ai-new-chat-button, .ai-new-chat-button:hover { color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 8px; min-height: 44px; font-size: 15px; }
+.ai-message-row:not(.is-user) .ai-message-bubble { background: var(--wash); border: 0; border-radius: 18px 18px 18px 4px; }
+.ai-message-row.is-user .ai-message-bubble { background: var(--button); color: var(--button-text); border: 0; border-radius: 18px 18px 4px 18px; }
+.ai-chat-input { background: none; border-top: 2px dashed var(--line); }
+.ai-chat-input input { background: var(--paper); border: 2px solid var(--line-strong); border-radius: 8px; }
+.ai-chat-input button { background: var(--button); color: var(--button-text); border: 0; border-radius: 8px; }
+.ai-insights-panel > *, .ai-insight-stack > * { border-left-width: 0 !important; }
+.ai-insight-stack > .glass-card, .ai-mini-insight, .ai-metric-card, .ai-payments-card { background: var(--paper); border: 0; border-radius: 4px; }
+
+.ai-payments-card::before { content: none; }
+
+/* Hesap */
+.account-avatar { background: var(--ink); }
+.account-avatar > span { color: #fff !important; }
+.account-title-row span { background: var(--ink); color: #fff !important; border: 0; }
+.account-switch { background: var(--muted); }
+.account-switch.is-on { background: var(--green); }
+.account-switch span { background: var(--paper); }
+.account-bank-card { border: 0; }
+.account-bottom-actions button { background: none; border: 2px solid var(--line-strong); color: var(--text); }
+.account-plan-card { background: var(--field); border: 0; border-radius: 4px; }
+.account-plan-card strong { font: 850 40px/1 var(--font-display); }
+
+/* Planlar: landing sayfasındaki fiyat etiketleri */
+.plans-page { gap: 0; }
+.plans-hero span { display: none; }
+.plans-grid { padding-top: 14px; margin-bottom: 40px; }
+.plan-card.glass-card { background: #fff; color: var(--ink); overflow: visible; padding: 40px 28px 28px; border-radius: 0; box-shadow: none; clip-path: polygon(17% 0, 83% 0, 100% 56px, 100% 100%, 0 100%, 0 56px); -webkit-mask: radial-gradient(circle at 50% 28px, #0000 9px, #000 10px); mask: radial-gradient(circle at 50% 28px, #0000 9px, #000 10px); padding-top: 60px !important; }
+.plan-card.is-premium { background: var(--yellow) !important; }
+.plan-card:hover { transform: none; }
+.app-shell .plan-card-head h2 { font: 800 34px/1 var(--font-display); color: var(--ink) !important; }
+.plan-card-head strong { font: 900 104px/.86 var(--font-display); color: var(--ink); }
+.plan-card :is(li, .plan-card-head span, .plan-card-head small) { color: var(--ink); }
+.plan-card ul { gap: 0; margin: 22px 0 28px; }
+.plan-card li { padding: 9px 0; border-top: 1px solid #0b221940; }
+.plan-card li span, .plan-card.is-muted li span { background: none; color: var(--ink); font-size: 15px; }
+.plan-badge, .plan-card.is-premium .plan-badge { position: static; transform: none; align-self: flex-start; background: var(--ink); color: #fff; border-radius: 5px; padding: 5px 9px; margin-bottom: 10px; }
+.app-shell .plan-card button { background: none; color: var(--ink); border: 2px solid var(--ink); font-size: 16px; }
+.app-shell .plan-card .plan-primary-button { background: var(--ink); color: #fff; }
+.plans-table, .plans-summary-row { background: var(--paper); border: 0; border-radius: 4px; }
+.plans-summary-row { margin-bottom: 40px; }
+
+/* Yönetici ekranı */
+.admin-shell { background: var(--bg); --field: var(--lilac); --bg: color-mix(in srgb, var(--field) 13%, #fff); }
+html[data-theme="dark"] .admin-shell { --bg: #081a13; }
+.admin-topbar { background: var(--ink); --text: #fff; --muted: #a9c4b8; border: 0; min-height: 60px; height: auto; flex-wrap: wrap; }
+.admin-topbar-brand { border: 0; }
+.admin-topnav-btn, .admin-topnav-btn:hover { color: #fff; background: none; border: 0; min-height: 44px; font-size: 16px; }
+.admin-topnav-btn.is-active { background: var(--field); color: var(--ink); }
+.admin-exit-btn, .admin-exit-btn:hover { color: #fff; background: none; border: 2px solid #ffffff80; }
+.admin-section-title { font: 850 clamp(40px, 5vw, 64px)/.95 var(--font-display); }
+.admin-kicker { display: none; }
+.admin-stat-card, .admin-chart-card, .admin-table-wrap, .admin-health-card, .admin-broadcast-card, .admin-modal { background: var(--paper); border: 0; border-radius: 4px; }
+.admin-stat-card-value { font: 850 44px/1 var(--font-display); color: var(--text); }
+.admin-shell :is(.admin-search-input, .admin-broadcast-textarea) { background: var(--paper); border: 2px solid var(--line-strong); border-radius: 6px; }
+.admin-action-btn, .admin-action-btn:hover:not(:disabled) { background: var(--button); color: var(--button-text); border: 0; border-radius: 8px; min-height: 40px; }
+
+:where(.app-shell, .admin-shell, .modal-overlay) :where(button, input, select, textarea) { font-family: var(--font-body); }
+
+@media (max-width: 1240px) {
+  .tx-table-card table { display: none; }
+  .tx-mobile-list { display: grid; }
+  .tx-table-card.glass-card { padding: 0 !important; }
+}
+@media (min-width: 1081px) and (max-height: 960px) {
+  .luminous-nav { margin-top: 12px; }
+  .luminous-nav-button, .luminous-nav-button:hover { min-height: 33px; }
+  .luminous-nav .nav-group-label { margin: 8px 0 2px; }
+  .sidebar-balance-paper { padding-block: 10px 14px; }
+  .luminous-sidebar { padding-top: 10px; }
+}
+@media (max-width: 1080px) {
+  .app-main { margin-left: 0; padding: 60px clamp(14px, 3.4vw, 36px) 40px; }
+  .mobile-sidebar-trigger { inset: 0 0 auto; min-height: 60px; border: 0; border-radius: 0; padding: 0 8px 0 clamp(4px, 2.2vw, 26px); background: var(--ink); color: #fff; }
+  .mobile-sidebar-trigger .sidebar-logo-mobile { width: 150px !important; height: auto !important; aspect-ratio: 3.1; }
+  .mobile-sidebar-trigger .mobile-sidebar-menu-button { width: 48px; height: 48px; border: 0; background: none; }
+  .mobile-sidebar-trigger svg { stroke: #fff; width: 28px; height: 28px; margin: auto; }
+  .mobile-sidebar-scrim { background: #0b2219b3; }
+  .luminous-sidebar { width: min(86vw, 330px); }
+  .mobile-sidebar-close { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 30px; }
+  .luminous-nav-button, .luminous-nav-button:hover { min-height: 44px; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .page-header-actions { width: auto; }
+  .page-header-actions > button { flex: none; }
+  .budget-calendar-stats, .receipts-stat-grid, .dashboard-metrics-grid, .account-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .app-shell .dashboard-metric-value { font-size: 36px !important; }
+}
+@media (max-width: 900px) {
+  .dashboard-ai-card { grid-column: span 12; }
+}
+@media (min-width: 760px) and (max-width: 1080px) {
+  .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .plan-card.glass-card { padding-inline: 18px; }
+  .plan-card-head strong { font-size: 80px; }
+}
+@media (max-width: 720px) {
+  .page-header, .budget-calendar-page .budget-calendar-head { align-items: stretch; }
+  .app-shell .page-header > button { align-self: stretch; }
+  .period-filter-group { width: 100%; }
+  .app-shell .period-filter-group button { flex: 1; padding: 0 6px; }
+}
+@media (max-width: 640px) {
+  .stat-bar { grid-template-columns: 1fr 1fr !important; }
+  .tx-table-card.glass-card { padding: 0 !important; }
+  .budget-calendar-stats, .receipts-stat-grid, .dashboard-metrics-grid, .account-stat-grid { grid-template-columns: 1fr 1fr !important; }
+  .creditcards-summary-grid { grid-template-columns: 1fr !important; }
+  .budget-calendar-stat, .receipts-stat, .dashboard-metric-card.glass-card, .account-stat-grid .glass-card, .creditcards-summary-grid > div { padding: 14px 16px !important; border-bottom: 2px dashed var(--line) !important; margin-bottom: -2px; }
+  .app-shell .dashboard-metric-value { font-size: 34px !important; }
+  .budget-calendar-stat strong, .receipts-stat strong { font-size: 28px !important; }
+  .plan-card-head strong { font-size: 88px; }
+  .page-header, .account-hero, .plans-hero, .budget-calendar-head { padding-block: 24px 20px; }
+  .app-shell :is(.page-title, .account-title-row h1, .plans-hero h1, .budget-calendar-head h1) { font-size: 46px; }
+  .stat-bar-item { padding: 14px 16px; border-bottom: 2px dashed var(--line); margin-bottom: -2px; }
+  .stat-bar-value, .account-stat-value { font-size: 28px !important; }
+}

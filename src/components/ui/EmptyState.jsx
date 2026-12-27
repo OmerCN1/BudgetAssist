@@ -16,11 +16,11 @@ export default function EmptyState({ title, text, actionLabel, onAction, icon = 
         style={{
           width: 56,
           height: 56,
-          borderRadius: 8,
+          borderRadius: 6,
           display: "grid",
           placeItems: "center",
           color: S.green,
-          background: "rgba(78,222,163,0.12)",
+          background: "color-mix(in srgb, var(--mint) 22%, transparent)",
           border: `1px solid ${S.border}`,
           fontSize: 24,
         }}
@@ -28,7 +28,7 @@ export default function EmptyState({ title, text, actionLabel, onAction, icon = 
         {icon}
       </div>
       <div style={{ color: S.text, fontWeight: 800, fontSize: 18 }}>{title}</div>
-      <div style={{ color: S.sub, fontSize: 13, maxWidth: 440, lineHeight: 1.6 }}>{text}</div>
+      <div style={{ color: S.sub, fontSize: 15, maxWidth: 440, lineHeight: 1.6 }}>{text}</div>
       {actionLabel && onAction && (
         <button onClick={onAction} style={{ ...btnPrimary, marginTop: 6 }}>
           {actionLabel}

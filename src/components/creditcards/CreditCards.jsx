@@ -1,13 +1,13 @@
 import { useState, useMemo, useRef, useCallback } from "react"
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
-import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, btnDanger, PALETTE } from "../../constants/theme"
+import { S, FONT_MONO, inputStyle, btnGhost, btnPrimary, btnDanger, PALETTE, tint } from "../../constants/theme"
 import { TRY, today } from "../../utils/helpers"
 
 const CARD_TYPES = ["Visa", "Mastercard", "Amex", "Troy", "Diğer"]
 const CARD_COLORS = [
-  "#4edea3", "#4cd7f6", "#f59e0b", "#f43f5e", "#8b5cf6",
-  "#06b6d4", "#10b981", "#ec4899", "#6366f1", "#334155",
+  "#45d69b", "#ff5c3e", "#cbb8ff", "#ffd23f", "#8fd3ff",
+  "#0b2219", "#2f8f6b", "#5b3fb8", "#e86fa3", "#334155",
 ]
 
 const emptyForm = {
@@ -19,7 +19,7 @@ const emptyForm = {
   statementDay: "1",
   dueDay: "15",
   minPaymentRate: "3",
-  color: "#4edea3",
+  color: "#45d69b",
 }
 
 const emptyPaymentForm = {
@@ -43,14 +43,12 @@ function PhysicalCard({ card, isSelected, onClick }) {
   const cardRef = useRef(null)
   const glowRef = useRef(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 })
   const [hovered, setHovered] = useState(false)
 
   const used = card.currentDebt
   const limit = card.creditLimit
   const usageRate = limit > 0 ? Math.min((used / limit) * 100, 100) : 0
   const remaining = Math.max(limit - used, 0)
-  const barColor = usageRate > 80 ? "#f43f5e" : usageRate > 50 ? "#f59e0b" : "#4edea3"
 
   const handleMouseMove = useCallback((e) => {
     const rect = cardRef.current?.getBoundingClientRect()
@@ -63,22 +61,16 @@ function PhysicalCard({ card, isSelected, onClick }) {
       x: ((y - cy) / cy) * -12,
       y: ((x - cx) / cx) * 12,
     })
-    setGlowPos({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-    })
   }, [])
 
   const handleMouseLeave = useCallback(() => {
     setTilt({ x: 0, y: 0 })
-    setGlowPos({ x: 50, y: 50 })
     setHovered(false)
   }, [])
 
   const c = card.color
 
-  // Derive a second gradient color by rotating hue
-  const gradientEnd = shiftColor(c, 40)
+  const fg = readableOn(c)
 
   return (
     <div
@@ -107,66 +99,15 @@ function PhysicalCard({ card, isSelected, onClick }) {
           textAlign: "left",
           padding: 0,
           overflow: "hidden",
-          background: "transparent",
+          background: c,
+          color: fg,
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${hovered ? 1.03 : isSelected ? 1.02 : 1})`,
           transition: hovered
             ? "transform 0.08s ease-out, box-shadow 0.2s"
             : "transform 0.5s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s",
-          boxShadow: isSelected
-            ? `0 20px 60px ${c}55, 0 8px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15)`
-            : hovered
-            ? `0 24px 64px ${c}40, 0 12px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)`
-            : `0 8px 24px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)`,
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Base gradient */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: `linear-gradient(135deg, ${c}ee 0%, ${gradientEnd}cc 60%, #0a1a12 100%)`,
-            borderRadius: 16,
-          }}
-        />
-
-        {/* Holographic shimmer layer */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: 16,
-            background: `radial-gradient(ellipse at ${glowPos.x}% ${glowPos.y}%, rgba(255,255,255,${hovered ? 0.18 : 0.06}) 0%, transparent 65%)`,
-            mixBlendMode: "screen",
-            transition: hovered ? "none" : "background 0.4s",
-            pointerEvents: "none",
-          }}
-        />
-
-        {/* Diagonal gloss streak */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: 16,
-            background: "linear-gradient(115deg, rgba(255,255,255,0.14) 0%, transparent 40%, rgba(255,255,255,0.04) 60%, transparent 100%)",
-            pointerEvents: "none",
-          }}
-        />
-
-        {/* Subtle noise texture */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: 16,
-            opacity: 0.04,
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-            backgroundSize: "180px",
-            pointerEvents: "none",
-          }}
-        />
-
         {/* Card content */}
         <div
           style={{
@@ -182,10 +123,10 @@ function PhysicalCard({ card, isSelected, onClick }) {
           {/* Row 1: bank + network logo */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
-              <div style={{ fontSize: "clamp(8px,2.2vw,11px)", color: "rgba(255,255,255,0.6)", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 2 }}>
+              <div style={{ fontSize: "14px", color: "inherit", fontWeight: 600, marginBottom: 2 }}>
                 {card.bankName || "BudgetAssist"}
               </div>
-              <div style={{ fontSize: "clamp(11px,3vw,15px)", fontWeight: 800, color: "#fff", letterSpacing: "0.02em" }}>
+              <div style={{ fontSize: "18px", fontWeight: 800, color: "inherit" }}>
                 {card.name}
               </div>
             </div>
@@ -198,7 +139,7 @@ function PhysicalCard({ card, isSelected, onClick }) {
           </div>
 
           {/* Row 3: masked card number */}
-          <div style={{ fontFamily: FONT_MONO, fontSize: "clamp(11px,3.2vw,16px)", letterSpacing: "0.22em", color: "rgba(255,255,255,0.88)", marginBottom: "3%" }}>
+          <div style={{ fontFamily: FONT_MONO, fontSize: "clamp(11px,3.2vw,16px)", letterSpacing: "0.22em", color: "inherit", marginBottom: "3%" }}>
             •••• &nbsp;•••• &nbsp;•••• &nbsp;1234
           </div>
 
@@ -206,34 +147,33 @@ function PhysicalCard({ card, isSelected, onClick }) {
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2%" }}>
               <div>
-                <div style={{ fontSize: "clamp(7px,1.8vw,9px)", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 2 }}>Borç</div>
-                <div style={{ fontFamily: FONT_MONO, fontWeight: 800, fontSize: "clamp(12px,3.2vw,17px)", color: barColor === "#4edea3" ? "#fff" : barColor }}>
+                <div style={{ fontSize: "13px", color: "inherit", marginBottom: 2 }}>Borç</div>
+                <div style={{ fontFamily: "var(--font-display)", fontWeight: 850, fontSize: "clamp(26px,3vw,32px)", lineHeight: 1, color: "inherit" }}>
                   {TRY(used)}
                 </div>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: "clamp(7px,1.8vw,9px)", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 2 }}>Limit</div>
-                <div style={{ fontFamily: FONT_MONO, fontSize: "clamp(10px,2.6vw,13px)", color: "rgba(255,255,255,0.7)" }}>
+                <div style={{ fontSize: "13px", color: "inherit", marginBottom: 2 }}>Limit</div>
+                <div style={{ fontFamily: FONT_MONO, fontSize: "14px", color: "inherit" }}>
                   {TRY(limit)}
                 </div>
               </div>
             </div>
             {/* Usage bar */}
-            <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.15)", overflow: "hidden" }}>
+            <div style={{ height: 8, borderRadius: 4, background: tint(fg, 22), overflow: "hidden" }}>
               <div
                 style={{
                   height: "100%",
                   width: `${usageRate}%`,
-                  background: barColor,
+                  background: fg,
                   borderRadius: 2,
-                  boxShadow: `0 0 8px ${barColor}88`,
                   transition: "width 0.5s ease",
                 }}
               />
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1.5%" }}>
-              <span style={{ fontSize: "clamp(7px,1.6vw,9px)", color: "rgba(255,255,255,0.45)" }}>%{usageRate.toFixed(0)} kullanım</span>
-              <span style={{ fontSize: "clamp(7px,1.6vw,9px)", color: "rgba(255,255,255,0.55)" }}>{TRY(remaining)} kalan</span>
+              <span style={{ fontSize: "13px", color: "inherit" }}>%{usageRate.toFixed(0)} kullanım</span>
+              <span style={{ fontSize: "13px", color: "inherit" }}>{TRY(remaining)} kalan</span>
             </div>
           </div>
         </div>
@@ -243,11 +183,10 @@ function PhysicalCard({ card, isSelected, onClick }) {
           <div
             style={{
               position: "absolute",
-              inset: -2,
-              borderRadius: 18,
-              border: `2px solid ${c}`,
+              inset: 0,
+              borderRadius: 16,
+              border: `2px solid ${S.text}`,
               pointerEvents: "none",
-              boxShadow: `0 0 0 4px ${c}28`,
             }}
           />
         )}
@@ -279,7 +218,7 @@ function ChipSVG() {
 function NetworkLogo({ type }) {
   if (type === "Visa") {
     return (
-      <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 900, fontStyle: "italic", fontSize: "clamp(16px,4vw,22px)", color: "#fff", letterSpacing: "-0.02em", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
+      <div style={{ fontFamily: "'Times New Roman', serif", fontWeight: 900, fontStyle: "italic", fontSize: "clamp(16px,4vw,22px)", color: "inherit", letterSpacing: "-0.02em" }}>
         VISA
       </div>
     )
@@ -295,39 +234,29 @@ function NetworkLogo({ type }) {
   }
   if (type === "Amex") {
     return (
-      <div style={{ fontFamily: "Arial, sans-serif", fontWeight: 900, fontSize: "clamp(9px,2.4vw,12px)", color: "#fff", letterSpacing: "0.14em", background: "rgba(255,255,255,0.18)", borderRadius: 4, padding: "3px 7px" }}>
+      <div style={{ fontFamily: "Arial, sans-serif", fontWeight: 900, fontSize: "clamp(9px,2.4vw,12px)", color: "inherit", letterSpacing: "0.14em", background: "color-mix(in srgb, currentColor 16%, transparent)", borderRadius: 4, padding: "3px 7px" }}>
         AMEX
       </div>
     )
   }
   if (type === "Troy") {
     return (
-      <div style={{ fontFamily: "Arial, sans-serif", fontWeight: 900, fontSize: "clamp(9px,2.4vw,12px)", color: "#fff", letterSpacing: "0.08em", background: "rgba(255,255,255,0.18)", borderRadius: 4, padding: "3px 7px" }}>
+      <div style={{ fontFamily: "Arial, sans-serif", fontWeight: 900, fontSize: "clamp(9px,2.4vw,12px)", color: "inherit", background: "color-mix(in srgb, currentColor 16%, transparent)", borderRadius: 4, padding: "3px 7px" }}>
         TROY
       </div>
     )
   }
   return (
-    <div style={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: "clamp(8px,2vw,11px)", color: "rgba(255,255,255,0.6)" }}>
+    <div style={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: "clamp(8px,2vw,11px)", color: "inherit" }}>
       ••••
     </div>
   )
 }
 
-// Quick hue shift helper (no deps)
-function shiftColor(hex, amount) {
-  const h2r = (h) => parseInt(h.slice(1, 3), 16)
-  const h2g = (h) => parseInt(h.slice(3, 5), 16)
-  const h2b = (h) => parseInt(h.slice(5, 7), 16)
-  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)))
-  try {
-    const r = clamp(h2r(hex) - amount * 0.4)
-    const g = clamp(h2g(hex) - amount * 0.2)
-    const b = clamp(h2b(hex) + amount * 0.8)
-    return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`
-  } catch {
-    return "#0a1a12"
-  }
+// Kart rengi açıksa koyu, koyuysa beyaz yazı kullan
+function readableOn(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(String(hex).slice(i, i + 2), 16) / 255)
+  return 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2 > 0.26 ? "#0b2219" : "#ffffff"
 }
 
 // ─── Info panel shown below selected card ───────────────────────────────────
@@ -342,8 +271,8 @@ function CardInfoPanel({ card, onEdit, onDelete }) {
   return (
     <div
       style={{
-        background: `${card.color}0a`,
-        border: `1px solid ${card.color}30`,
+        background: S.card,
+        border: "none",
         borderRadius: 14,
         padding: "16px 18px",
         marginTop: 14,
@@ -357,8 +286,8 @@ function CardInfoPanel({ card, onEdit, onDelete }) {
       <InfoChip label="Asgari Ödeme" value={TRY(minPayment)} sub={`%${card.minPaymentRate} oran`} color={S.amber} />
 
       <div className="creditcards-info-actions" style={{ gridColumn: "1 / -1", display: "flex", gap: 10, alignItems: "center", justifyContent: "flex-end", paddingTop: 4 }}>
-        <button style={{ ...btnGhost, fontSize: 13 }} onClick={onEdit}>Düzenle</button>
-        <button style={{ ...btnDanger, fontSize: 13 }} onClick={onDelete}>Sil</button>
+        <button style={{ ...btnGhost, fontSize: 15 }} onClick={onEdit}>Düzenle</button>
+        <button style={{ ...btnDanger, fontSize: 15 }} onClick={onDelete}>Sil</button>
       </div>
     </div>
   )
@@ -366,10 +295,10 @@ function CardInfoPanel({ card, onEdit, onDelete }) {
 
 function InfoChip({ label, value, sub, color }) {
   return (
-    <div style={{ background: `${color}12`, borderRadius: 10, padding: "10px 12px" }}>
-      <div style={{ fontSize: 10, color: S.muted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>{label}</div>
+    <div style={{ background: tint(color, 7), borderRadius: 10, padding: "10px 12px" }}>
+      <div style={{ fontSize: 13, color: S.muted, fontWeight: 600, marginBottom: 4 }}>{label}</div>
       <div style={{ fontFamily: FONT_MONO, fontWeight: 800, fontSize: 15, color }}>{value}</div>
-      {sub && <div style={{ fontSize: 10, color: S.muted, marginTop: 3 }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 13, color: S.muted, marginTop: 3 }}>{sub}</div>}
     </div>
   )
 }
@@ -464,7 +393,14 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
   }
 
   return (
-    <div className="creditcards-page" style={{ maxWidth: 920, margin: "0 auto", padding: "0 0 48px" }}>
+    <div className="creditcards-page">
+      <div className="page-header">
+        <div>
+          <span className="page-kicker">Kartlar</span>
+          <h1 className="page-title">Kredi Kartları</h1>
+          <p className="page-subtitle">Limit, ekstre ve ödeme tarihlerinizi takip edin.</p>
+        </div>
+      </div>
 
       {/* Summary bar */}
       {creditCards.length > 0 && (
@@ -482,7 +418,7 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
           <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6, color: S.sub }}>
             Henüz kredi kartı eklenmedi
           </div>
-          <div style={{ fontSize: 14, marginBottom: 22 }}>
+          <div style={{ fontSize: 16, marginBottom: 22 }}>
             Limit, ekstre ve ödeme tarihlerinizi takip edin
           </div>
           <button style={btnPrimary} onClick={() => setShowForm(true)}>+ Kart Ekle</button>
@@ -531,14 +467,14 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
         <Card style={{ marginTop: 18, marginBottom: 20, padding: 16 }}>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
             <FieldLabel>Ekstre ve Ödeme</FieldLabel>
-            <span style={{ color: S.muted, fontSize: 11 }}>
+            <span style={{ color: S.muted, fontSize: 13 }}>
               {upcomingStatements.length > 0 ? `${upcomingStatements.length} açık ekstre` : "Kart işlemleriyle oluşur"}
             </span>
           </div>
           <div className="creditcards-statement-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.05fr) minmax(280px, 0.95fr)", gap: 14, alignItems: "start" }}>
             <div>
               {upcomingStatements.length === 0 ? (
-                <div className="glass-card" style={{ padding: "12px 14px", color: S.muted, fontSize: 13 }}>
+                <div className="glass-card" style={{ padding: "12px 14px", color: S.muted, fontSize: 15 }}>
                   Kredi kartına bağlı harcama eklenince ekstreler burada listelenir.
                 </div>
               ) : (
@@ -546,19 +482,19 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
                   {upcomingStatements.slice(0, 4).map((statement) => (
                     <div key={statement.id} className="glass-card" style={{ padding: "9px 11px", display: "grid", gridTemplateColumns: "1fr auto", gap: 10, alignItems: "center" }}>
                       <div style={{ minWidth: 0 }}>
-                        <strong style={{ color: S.text, fontSize: 13 }}>{statement.cardName}</strong>
-                        <div style={{ color: S.muted, fontSize: 10 }}>
+                        <strong style={{ color: S.text, fontSize: 15 }}>{statement.cardName}</strong>
+                        <div style={{ color: S.muted, fontSize: 13 }}>
                           {statement.periodStart} - {statement.periodEnd} · {statement.dueDate}
                         </div>
-                        <div style={{ color: S.sub, fontSize: 10, marginTop: 1 }}>
+                        <div style={{ color: S.sub, fontSize: 13, marginTop: 1 }}>
                           Ödenen {TRY(statement.paidAmount)} · {statement.statusLabel}
                         </div>
                       </div>
                       <div style={{ textAlign: "right" }}>
-                        <div className="finance-number" style={{ color: statement.remaining > 0 ? S.red : S.green, fontFamily: FONT_MONO, fontWeight: 800, fontSize: 13 }}>
+                        <div className="finance-number" style={{ color: statement.remaining > 0 ? S.red : S.green, fontFamily: FONT_MONO, fontWeight: 800, fontSize: 15 }}>
                           {TRY(statement.remaining)}
                         </div>
-                        <small style={{ color: S.muted, fontSize: 10 }}>Asgari {TRY(statement.minPaymentAmount)}</small>
+                        <small style={{ color: S.muted, fontSize: 13 }}>Asgari {TRY(statement.minPaymentAmount)}</small>
                       </div>
                     </div>
                   ))}
@@ -621,7 +557,7 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
                     {recentPayments.slice(0, 3).map((payment) => {
                       const card = creditCards.find((item) => item.id === payment.creditCardId)
                       return (
-                        <div key={payment.id} style={{ display: "flex", justifyContent: "space-between", color: S.muted, fontSize: 11 }}>
+                        <div key={payment.id} style={{ display: "flex", justifyContent: "space-between", color: S.muted, fontSize: 13 }}>
                           <span>{card?.name || "Kart"} · {payment.paymentDate}</span>
                           <strong style={{ color: S.green }}>{TRY(payment.amount)}</strong>
                         </div>
@@ -660,7 +596,7 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
               isSelected={false}
               onClick={() => {}}
             />
-            <div style={{ textAlign: "center", marginTop: 6, fontSize: 11, color: S.muted }}>Önizleme</div>
+            <div style={{ textAlign: "center", marginTop: 6, fontSize: 13, color: S.muted }}>Önizleme</div>
           </div>
 
           <div className="creditcards-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px 20px" }}>
@@ -723,7 +659,7 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
                       width: 28, height: 28, borderRadius: "50%", background: c, cursor: "pointer",
                       border: form.color === c ? `2.5px solid ${S.text}` : "2.5px solid transparent",
                       outline: "none",
-                      boxShadow: form.color === c ? `0 0 0 2px ${c}70` : "none",
+                      boxShadow: form.color === c ? `0 0 0 2px ${tint(c, 44)}` : "none",
                       transition: "box-shadow 0.15s",
                     }}
                   />
@@ -744,11 +680,11 @@ export default function CreditCards({ creditCards = [], txs = [], statements = [
 
 function SummaryTile({ label, value, color }) {
   return (
-    <div style={{ background: `${color}12`, border: `1px solid ${color}30`, borderRadius: 12, padding: "14px 16px" }}>
-      <div style={{ fontSize: 11, color: S.muted, fontWeight: 600, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+    <div style={{ background: tint(color, 7), border: `1px solid ${tint(color, 19)}`, borderRadius: 12, padding: "14px 16px" }}>
+      <div style={{ fontSize: 13, color: S.muted, fontWeight: 600, marginBottom: 4 }}>
         {label}
       </div>
-      <div style={{ fontFamily: FONT_MONO, fontWeight: 800, fontSize: 18, color }}>
+      <div style={{ fontFamily: "var(--font-display)", lineHeight: 1, fontWeight: 850, fontSize: 34, color }}>
         {value}
       </div>
     </div>

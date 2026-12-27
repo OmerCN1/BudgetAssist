@@ -14,7 +14,7 @@ import {
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
 import ChartTooltip from "../ui/ChartTooltip"
-import { S, FONT_BODY, FONT_MONO } from "../../constants/theme"
+import { S, FONT_BODY, FONT_MONO, tint } from "../../constants/theme"
 import { TRY, sum } from "../../utils/helpers"
 import { calculateHealthScore, categoryTotals, currentMonthKey, previousMonthKey, totalsFor, transactionsForMonth } from "../../utils/finance"
 import { fetchRates, CURRENCY_SYMBOLS } from "../../services/currencyService"
@@ -117,7 +117,7 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
     {
       label: "Toplam Gelir",
       value: totalIncome,
-      color: S.cyan,
+      color: S.green,
       caption: `${dashboardTxs.filter((t) => t.type === "income").length} gelir kaydı`,
       icon: "income",
     },
@@ -226,12 +226,12 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
             >
               <XAxis
                 dataKey="ay"
-                tick={{ fill: S.muted, fontSize: 11, fontFamily: FONT_BODY }}
+                tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_BODY }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_MONO }}
+                tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_MONO }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) =>
@@ -241,26 +241,26 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
               />
               <Tooltip content={<ChartTooltip />} />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="Gelir"
-                stroke={S.green}
+                stroke={S.mint}
                 strokeWidth={3}
-                dot={{ r: 4, fill: S.green, strokeWidth: 0 }}
-                activeDot={{ r: 6, fill: S.green }}
+                dot={{ r: 4, fill: S.mint, strokeWidth: 0 }}
+                activeDot={{ r: 6, fill: S.mint }}
               />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="Gider"
-                stroke={S.red}
+                stroke={S.tomato}
                 strokeWidth={3}
-                dot={{ r: 4, fill: S.red, strokeWidth: 0 }}
-                activeDot={{ r: 6, fill: S.red }}
+                dot={{ r: 4, fill: S.tomato, strokeWidth: 0 }}
+                activeDot={{ r: 6, fill: S.tomato }}
               />
             </LineChart>
           </ResponsiveContainer>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", marginTop: 4 }}>
-            {[{ c: S.green, l: "Gelir" }, { c: S.red, l: "Gider" }].map(({ c, l }) => (
-              <div key={l} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: S.sub }}>
+            {[{ c: S.mint, l: "Gelir" }, { c: S.tomato, l: "Gider" }].map(({ c, l }) => (
+              <div key={l} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, color: S.sub }}>
                 <div style={{ width: 16, height: 2.5, background: c, borderRadius: 2 }} />
                 {l}
               </div>
@@ -281,7 +281,7 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
                 innerRadius={36}
                 outerRadius={54}
                 paddingAngle={3}
-                stroke="rgba(5,9,13,0.88)"
+                stroke="var(--paper)"
                 strokeWidth={3}
               >
                 {pieData.map((e, i) => (
@@ -293,8 +293,8 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
                 contentStyle={{
                   background: "var(--bf-tooltip-bg)",
                   border: "1px solid var(--bf-tooltip-border)",
-                  borderRadius: 8,
-                  fontSize: 11,
+                  borderRadius: 6,
+                  fontSize: 13,
                   fontFamily: FONT_BODY,
                   color: "var(--bf-tooltip-text)",
                   boxShadow: "var(--bf-tooltip-shadow)",
@@ -309,11 +309,11 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
               <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <div style={{ width: 7, height: 7, borderRadius: "50%", background: d.color, flexShrink: 0 }} />
-                  <span style={{ fontSize: 11, color: S.sub, maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <span style={{ fontSize: 13, color: S.sub, maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {d.name}
                   </span>
                 </div>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 10, color: S.text }}>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: S.text }}>
                   {TRY(d.value)}
                 </span>
               </div>
@@ -333,34 +333,33 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
             <span className="app-icon-box dashboard-card-icon" style={{ color: S.rose }}>
               <DashboardIcon name="warning" />
             </span>
-            <h2 style={{ fontSize: 14, lineHeight: 1.25, fontWeight: 800, color: S.text, letterSpacing: 0 }}>
+            <h2 style={{ fontSize: 16, lineHeight: 1.25, fontWeight: 800, color: S.text }}>
               Bütçe Riskleri
             </h2>
           </div>
           {budgetRisks.length === 0 ? (
-            <div style={{ color: S.green, fontSize: 12 }}>Bu ay kritik bütçe aşımı görünmüyor.</div>
+            <div style={{ color: S.green, fontSize: 14 }}>Bu ay kritik bütçe aşımı görünmüyor.</div>
           ) : (
             <div style={{ display: "grid", gap: 10 }}>
               {budgetRisks.slice(0, 2).map((cat) => (
                 <div key={cat.id}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 10, color: S.text, fontSize: 12, marginBottom: 5 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 10, color: S.text, fontSize: 14, marginBottom: 5 }}>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cat.name}</span>
                     <span className="finance-number" style={{ flexShrink: 0 }}>{TRY(cat.spent)} / {TRY(cat.budget)}</span>
                   </div>
-                  <div style={{ background: "rgba(187,202,191,0.14)", borderRadius: 999, height: 6, overflow: "hidden" }}>
+                  <div style={{ background: "var(--line)", borderRadius: 999, height: 6, overflow: "hidden" }}>
                     <div
                       style={{
                         width: `${Math.min(cat.pct, 100)}%`,
                         height: "100%",
                         background:
                           cat.pct >= 100
-                            ? `linear-gradient(90deg, ${S.red}, ${S.rose})`
-                            : `linear-gradient(90deg, ${S.green}, ${S.cyan})`,
-                        boxShadow: `0 0 14px ${cat.pct >= 100 ? S.red : S.cyan}`,
+                            ? S.tomato
+                            : S.yellow,
                       }}
                     />
                   </div>
-                  <div style={{ color: cat.pct >= 100 ? S.rose : S.muted, fontSize: 11, textAlign: "right", marginTop: 4 }}>
+                  <div style={{ color: cat.pct >= 100 ? S.rose : S.muted, fontSize: 13, textAlign: "right", marginTop: 4 }}>
                     %{Math.round(cat.pct)} kullanıldı
                   </div>
                 </div>
@@ -369,9 +368,9 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
           )}
           <div style={{ display: "grid", gap: 6, marginTop: 10 }}>
             {budgetAlerts.slice(0, 2).map((alert) => (
-              <div key={`${alert.title}-${alert.body}`} style={{ border: `1px solid ${alert.tone}44`, background: `${alert.tone}10`, borderRadius: 8, padding: "7px 8px" }}>
-                <div style={{ color: alert.tone, fontWeight: 800, fontSize: 11 }}>{alert.title}</div>
-                <div style={{ color: S.sub, fontSize: 10, marginTop: 2 }}>{alert.body}</div>
+              <div key={`${alert.title}-${alert.body}`} style={{ border: `1px solid ${tint(alert.tone, 27)}`, background: tint(alert.tone, 6), borderRadius: 6, padding: "7px 8px" }}>
+                <div style={{ color: alert.tone, fontWeight: 800, fontSize: 13 }}>{alert.title}</div>
+                <div style={{ color: S.sub, fontSize: 13, marginTop: 2 }}>{alert.body}</div>
               </div>
             ))}
           </div>
@@ -379,10 +378,10 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
 
         <Card className="dashboard-month-card">
           <div className="dashboard-card-title-row">
-            <span className="app-icon-box dashboard-card-icon is-filled" style={{ color: "#002113", background: S.green }}>
+            <span className="app-icon-box dashboard-card-icon is-filled" style={{ color: "var(--ink)", background: S.green }}>
               <DashboardIcon name="calendar" />
             </span>
-            <h2 style={{ fontSize: 14, lineHeight: 1.25, fontWeight: 800, color: S.text, letterSpacing: 0 }}>
+            <h2 style={{ fontSize: 16, lineHeight: 1.25, fontWeight: 800, color: S.text }}>
               Bu Ay Ne Oldu?
             </h2>
           </div>
@@ -397,14 +396,14 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
             <div className="metric-inset-card">
               <FieldLabel>En Büyük Gider</FieldLabel>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline" }}>
-                <span style={{ color: S.text, fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ color: S.text, fontSize: 14, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {topThisMonthExpense?.name || "Henüz gider yok"}
                 </span>
-                <span className="finance-number" style={{ color: topThisMonthExpense?.color || S.muted, fontSize: 14, fontWeight: 800, flexShrink: 0 }}>
+                <span className="finance-number" style={{ color: S.text, fontSize: 16, fontWeight: 800, flexShrink: 0 }}>
                   {topThisMonthExpense ? TRY(topThisMonthExpense.value) : TRY(0)}
                 </span>
               </div>
-              <div style={{ color: S.muted, fontSize: 10, marginTop: 5 }}>
+              <div style={{ color: S.muted, fontSize: 13, marginTop: 5 }}>
                 Geçen aya göre{" "}
                 <span className="finance-number" style={{ color: thisMonthTotals.expense > lastMonthTotals.expense ? S.red : S.green }}>
                   {TRY(thisMonthTotals.expense - lastMonthTotals.expense)}
@@ -419,7 +418,7 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
             <p className="chart-card-title" style={{ marginBottom: 0 }}>Son İşlemler</p>
             <button
               onClick={() => setView("transactions")}
-              style={{ background: "transparent", border: "none", fontSize: 12, color: S.green, cursor: "pointer", fontFamily: FONT_BODY, fontWeight: 800 }}
+              style={{ background: "transparent", border: "none", fontSize: 14, color: S.green, cursor: "pointer", fontFamily: FONT_BODY, fontWeight: 800 }}
             >
               Tümünü Gör
             </button>
@@ -437,23 +436,23 @@ export default function Dashboard({ txs, cats, catById, setView, recurringRules 
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    borderTop: i === 0 ? "none" : `1px solid ${S.border}30`,
+                    borderTop: i === 0 ? "none" : `1px solid ${S.border}`,
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <div style={{ width: 34, height: 34, borderRadius: 8, background: c?.color + "20", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 13, color: c?.color, flexShrink: 0 }}>
+                    <div style={{ width: 34, height: 34, borderRadius: 6, background: tint(c?.color, 45), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 15, color: S.text, flexShrink: 0 }}>
                       {c?.name?.[0] || "?"}
                     </div>
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: S.text }}>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: S.text }}>
                         {t.desc || "İşlem"}
                       </div>
-                      <div style={{ fontSize: 11, color: S.muted }}>
+                      <div style={{ fontSize: 13, color: S.muted }}>
                         {c?.name} · {t.date}
                       </div>
                     </div>
                   </div>
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 13, fontWeight: 700, color: t.type === "income" ? S.green : S.red, flexShrink: 0 }}>
+                  <div style={{ fontFamily: FONT_MONO, fontSize: 15, fontWeight: 700, color: t.type === "income" ? S.green : S.red, flexShrink: 0 }}>
                     {t.type === "income" ? "+" : "-"}{TRY(t.amount)}
                   </div>
                 </div>
@@ -499,7 +498,7 @@ function CurrencyTicker({ setView }) {
         {DISPLAY.map((code) => (
           <div key={code} className="dash-ticker-item">
             <span className="dash-ticker-code">{CURRENCY_SYMBOLS[code] || code} {code}</span>
-            <span className="dash-ticker-rate">{formatRate(code)} <span style={{ color: S.muted, fontSize: 10 }}>₺</span></span>
+            <span className="dash-ticker-rate">{formatRate(code)} <span style={{ color: S.muted, fontSize: 13 }}>₺</span></span>
           </div>
         ))}
       </div>
@@ -562,10 +561,10 @@ function MiniCalendar({ txs, recurringRules, setView, className = "" }) {
   return (
     <Card className={className}>
       <div className="dash-mini-cal-header">
-        <span style={{ fontSize: 13, fontWeight: 800, color: S.text }}>{monthLabel}</span>
+        <span style={{ fontSize: 15, fontWeight: 800, color: S.text }}>{monthLabel}</span>
         <button
           onClick={() => setView("calendar")}
-          style={{ background: "transparent", border: "none", color: S.cyan, fontSize: 11, fontWeight: 800, cursor: "pointer", fontFamily: FONT_BODY, padding: 0 }}
+          style={{ background: "transparent", border: "none", color: S.cyan, fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: FONT_BODY, padding: 0 }}
         >
           → Takvim
         </button>
@@ -601,7 +600,7 @@ function MiniCalendar({ txs, recurringRules, setView, className = "" }) {
       </div>
       {upcoming.length > 0 && (
         <div className="dash-mini-cal-upcoming">
-          <div style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.06em", color: S.muted, marginBottom: 2 }}>
+          <div style={{ fontSize: 13, fontWeight: 900, color: S.muted, marginBottom: 2 }}>
             Önümüzdeki İşlemler
           </div>
           {upcoming.map(([date, info]) => (
@@ -676,15 +675,15 @@ function AISummaryCard({ thisMonthTotals, lastMonthTotals, topExpenseCat, budget
         <span className="app-icon-box dashboard-card-icon" style={{ color: S.cyan }}>
           <DashboardIcon name="analysis" />
         </span>
-        <h2 style={{ fontSize: 16, fontWeight: 800, color: S.text, letterSpacing: 0 }}>Finansal Analiz</h2>
-        <span style={{ marginLeft: "auto", fontSize: 11, color: S.muted, flexShrink: 0 }}>Bu ay · otomatik</span>
+        <h2 style={{ fontSize: 16, fontWeight: 800, color: S.text }}>Finansal Analiz</h2>
+        <span style={{ marginLeft: "auto", fontSize: 13, color: S.muted, flexShrink: 0 }}>Bu ay · otomatik</span>
       </div>
       <div className="dash-ai-bullets">
         {bullets.slice(0, 4).map((b, i) => (
           <div key={i} className="dash-ai-bullet">
             <div
               className="dash-ai-bullet-icon"
-              style={{ background: b.color + "22", color: b.color }}
+              style={{ background: tint(b.color, 13), color: b.color }}
             >
               <DashboardIcon name={b.icon} />
             </div>
@@ -697,12 +696,12 @@ function AISummaryCard({ thisMonthTotals, lastMonthTotals, topExpenseCat, budget
         style={{
           marginTop: 12,
           background: "transparent",
-          border: `1px solid ${S.cyan}44`,
+          border: `1px solid ${tint(S.cyan, 27)}`,
           color: S.cyan,
-          borderRadius: 8,
+          borderRadius: 6,
           padding: "8px 14px",
           cursor: "pointer",
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: 800,
           fontFamily: FONT_BODY,
           width: "100%",

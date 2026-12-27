@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Card from "../ui/Card"
 import FieldLabel from "../ui/FieldLabel"
-import { S, FONT_MONO, inputStyle, btnPrimary, btnGhost, btnDanger } from "../../constants/theme"
+import { S, FONT_MONO, inputStyle, btnPrimary, btnGhost, btnDanger, tint } from "../../constants/theme"
 import { TRY, today } from "../../utils/helpers"
 import { fetchRates, CURRENCY_SYMBOLS, CURRENCY_LABELS, CURRENCY_FLAGS, currencyName } from "../../services/currencyService"
 
@@ -305,10 +305,10 @@ export default function Assets({
   }
 
   const iconBg = (type) => {
-    if (type === "gold")    return `linear-gradient(135deg,${S.amber}55,${S.amber}22)`
-    if (type === "silver")  return `linear-gradient(135deg,#aaa8,#aaa2)`
-    if (type === "currency")return `linear-gradient(135deg,${S.cyan}55,${S.cyan}22)`
-    return `linear-gradient(135deg,${S.green}55,${S.green}22)`
+    if (type === "gold")    return tint(S.yellow, 60)
+    if (type === "silver")  return tint(S.muted, 30)
+    if (type === "currency")return tint(S.lilac, 60)
+    return tint(S.mint, 45)
   }
 
   const statsRow = [
@@ -332,15 +332,15 @@ export default function Assets({
       {/* Özet bar */}
       <div className="stat-bar">
         {statsRow.map((stat) => (
-          <div key={stat.label} className="glass-card stat-bar-item" style={{ borderLeft: `3px solid ${stat.color}` }}>
-            <div style={{ fontSize: 10, color: S.muted, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>
+          <div key={stat.label} className="stat-bar-item">
+            <div className="stat-bar-label">
               {stat.label}
             </div>
-            <div className="finance-number" style={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: 17, color: stat.color }}>
+            <div className="stat-bar-value" style={{ color: stat.color }}>
               {stat.value}
             </div>
             {stat.sub && (
-              <div style={{ fontSize: 11, color: S.muted, marginTop: 2 }}>{stat.sub}</div>
+              <div style={{ fontSize: 13, color: S.muted, marginTop: 2 }}>{stat.sub}</div>
             )}
           </div>
         ))}
@@ -362,15 +362,15 @@ export default function Assets({
               color: snapshotTrend.change >= 0 ? S.green : S.red,
             },
           ].map((item) => (
-            <div key={item.label} className="glass-card" style={{ padding: 12, borderLeft: `3px solid ${item.color}` }}>
-              <div style={{ fontSize: 10, color: S.muted, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>
+            <div key={item.label} className="glass-card" style={{ padding: 12 }}>
+              <div style={{ fontSize: 13, color: S.muted, fontWeight: 800, marginBottom: 4 }}>
                 {item.label}
               </div>
               <div className="finance-number" style={{ fontFamily: FONT_MONO, fontWeight: 800, color: item.color }}>
                 {item.value}
               </div>
               {item.label === "Gerçekleşmemiş K/Z" && portfolioMetrics.knownCost > 0 && (
-                <div style={{ fontSize: 11, color: S.muted, marginTop: 3 }}>
+                <div style={{ fontSize: 13, color: S.muted, marginTop: 3 }}>
                   %{portfolioMetrics.pnlPct.toFixed(1)}
                 </div>
               )}
@@ -380,7 +380,7 @@ export default function Assets({
       </Card>
 
       {/* Canlı kur şeridi */}
-      <div style={{ fontSize: 11, color: S.muted, marginBottom: 14, display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
+      <div style={{ fontSize: 13, color: S.muted, marginBottom: 14, display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
         {goldTRY ? (
           <span>Gram Altın: <span style={{ color: S.amber, fontFamily: FONT_MONO, fontWeight: 700 }}>{TRY(goldTRY)}</span></span>
         ) : marketLoading ? (
@@ -479,7 +479,7 @@ export default function Assets({
             <div>
               <FieldLabel>Son Hareketler</FieldLabel>
               {recentMovements.length === 0 ? (
-                <div style={{ color: S.muted, fontSize: 13 }}>Henüz alım-satım hareketi yok.</div>
+                <div style={{ color: S.muted, fontSize: 15 }}>Henüz alım-satım hareketi yok.</div>
               ) : (
                 <div style={{ display: "grid", gap: 7 }}>
                   {recentMovements.map((movement) => {
@@ -488,8 +488,8 @@ export default function Assets({
                     return (
                       <div key={movement.id} className="glass-card" style={{ padding: "8px 10px", display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
                         <div style={{ minWidth: 0 }}>
-                          <strong style={{ color: S.text, fontSize: 13 }}>{asset?.name || "Varlık"}</strong>
-                          <div style={{ color: S.muted, fontSize: 11 }}>
+                          <strong style={{ color: S.text, fontSize: 15 }}>{asset?.name || "Varlık"}</strong>
+                          <div style={{ color: S.muted, fontSize: 13 }}>
                             {movementLabel(movement.transactionType)} · {formatQty(movement.quantity)} · {movement.transactionDate}
                           </div>
                         </div>
@@ -509,7 +509,7 @@ export default function Assets({
       {/* Döviz pozisyonu özeti */}
       {Object.keys(currencyGroups).length > 0 && rates && (
         <Card style={{ marginBottom: 18 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: S.muted, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 10 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: S.muted, marginBottom: 10 }}>
             Döviz Pozisyonu
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -518,15 +518,15 @@ export default function Assets({
               const flag = CURRENCY_FLAGS[code] || "🏳️"
               const tryVal = rates[code] ? qty * rates[code] : null
               return (
-                <div key={code} className="glass-card" style={{ padding: "8px 14px", borderRadius: 8, minWidth: 110 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 10, color: S.muted, fontWeight: 700, marginBottom: 3 }}>
+                <div key={code} className="glass-card" style={{ padding: "8px 14px", borderRadius: 6, minWidth: 110 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: S.muted, fontWeight: 700, marginBottom: 3 }}>
                     <span className="currency-inline-flag" aria-hidden="true">{flag}</span>
                     {code}
                   </div>
                   <div style={{ fontFamily: FONT_MONO, fontWeight: 700, color: S.cyan }}>
                     {sym}{formatQty(qty)}
                   </div>
-                  {tryVal != null && <div style={{ fontSize: 11, color: S.muted, marginTop: 2 }}>{TRY(tryVal)}</div>}
+                  {tryVal != null && <div style={{ fontSize: 13, color: S.muted, marginTop: 2 }}>{TRY(tryVal)}</div>}
                 </div>
               )
             })}
@@ -537,7 +537,7 @@ export default function Assets({
       {/* Form */}
       {showForm && (
         <Card style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: S.text, marginBottom: 14 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: S.text, marginBottom: 14 }}>
             {editId ? "Varlığı Düzenle" : "Yeni Varlık"}
           </div>
 
@@ -653,7 +653,7 @@ export default function Assets({
             <AssetTypeIcon type="gold" />
           </div>
           <div style={{ fontWeight: 700, color: S.text, marginBottom: 6 }}>Henüz varlık yok</div>
-          <div style={{ color: S.muted, fontSize: 13 }}>Altın, gümüş, döviz veya banka hesabını ekleyerek başla.</div>
+          <div style={{ color: S.muted, fontSize: 15 }}>Altın, gümüş, döviz veya banka hesabını ekleyerek başla.</div>
         </Card>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -665,10 +665,10 @@ export default function Assets({
               <div
                 key={asset.id}
                 className="glass-card asset-list-row"
-                style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", borderRadius: 10 }}
+                style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", borderRadius: 6 }}
               >
                 <div style={{
-                  width: 42, height: 42, borderRadius: 10,
+                  width: 42, height: 42, borderRadius: 6,
                   background: iconBg(asset.assetType),
                   display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: 20, flexShrink: 0,
@@ -677,10 +677,10 @@ export default function Assets({
                 </div>
 
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: S.text, marginBottom: 2 }}>
+                  <div style={{ fontWeight: 700, fontSize: 16, color: S.text, marginBottom: 2 }}>
                     {asset.name}
                   </div>
-                  <div style={{ fontSize: 12, color: S.muted }}>
+                  <div style={{ fontSize: 14, color: S.muted }}>
                     {assetSubtitle(asset)}
                     {asset.note && asset.assetType !== "other" && (
                       <span style={{ marginLeft: 6 }}>· {asset.note}</span>
@@ -694,20 +694,20 @@ export default function Assets({
                       {TRY(valueTRY)}
                     </div>
                   ) : marketLoading ? (
-                    <div style={{ fontSize: 12, color: S.muted }}>...</div>
+                    <div style={{ fontSize: 14, color: S.muted }}>...</div>
                   ) : (
-                    <div style={{ fontSize: 13, color: S.muted }}>—</div>
+                    <div style={{ fontSize: 15, color: S.muted }}>—</div>
                   )}
                 </div>
 
                 <div className="asset-list-actions" style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-                  <button style={{ ...btnGhost, padding: "5px 10px", fontSize: 11 }} onClick={() => openMovement(asset)}>
+                  <button style={{ ...btnGhost, padding: "5px 10px", fontSize: 13 }} onClick={() => openMovement(asset)}>
                     Hareket
                   </button>
-                  <button style={{ ...btnGhost, padding: "5px 10px", fontSize: 11 }} onClick={() => openEdit(asset)}>
+                  <button style={{ ...btnGhost, padding: "5px 10px", fontSize: 13 }} onClick={() => openEdit(asset)}>
                     Düzenle
                   </button>
-                  <button style={{ ...btnDanger, padding: "5px 10px", fontSize: 11 }} onClick={() => onDeleteAsset(asset.id)}>
+                  <button style={{ ...btnDanger, padding: "5px 10px", fontSize: 13 }} onClick={() => onDeleteAsset(asset.id)}>
                     Sil
                   </button>
                 </div>

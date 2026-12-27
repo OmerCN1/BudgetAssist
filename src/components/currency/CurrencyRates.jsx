@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 import Card from "../ui/Card"
-import { S, FONT_BODY, FONT_MONO, inputStyle } from "../../constants/theme"
+import { S, FONT_BODY, FONT_MONO, inputStyle, tint } from "../../constants/theme"
 import { TRY } from "../../utils/helpers"
 import {
   fetchRates,
@@ -18,13 +18,13 @@ import {
 const DISPLAY_CURRENCIES = ["USD", "EUR", "GBP", "CHF", "JPY", "SAR", "AED"]
 
 const RATE_COLORS = {
-  USD: "#4cd7f6",
-  EUR: "#4edea3",
-  GBP: "#f59e0b",
-  CHF: "#ffb3af",
-  JPY: "#a78bfa",
-  SAR: "#34d399",
-  AED: "#fb923c",
+  USD: "#7a5cd6",
+  EUR: "#1f9d6b",
+  GBP: "#ff5c3e",
+  CHF: "#c98a00",
+  JPY: "#d1558f",
+  SAR: "#2f8f6b",
+  AED: "#3a87c8",
 }
 
 export default function CurrencyRates() {
@@ -83,18 +83,18 @@ export default function CurrencyRates() {
           <p className="page-subtitle">Anlık TRY karşılıkları ve çeviri aracı.</p>
         </div>
         {rates && (
-          <span style={{ fontSize: 11, color: S.muted, alignSelf: "flex-end" }}>
+          <span style={{ fontSize: 13, color: S.muted, alignSelf: "flex-end" }}>
             Kaynak: open.er-api.com + Frankfurter · cache aktif
           </span>
         )}
       </div>
 
       {error && (
-        <div style={{ color: S.red, fontSize: 13, marginBottom: 12 }}>{error}</div>
+        <div style={{ color: S.red, fontSize: 15, marginBottom: 12 }}>{error}</div>
       )}
 
       {loading ? (
-        <div style={{ color: S.muted, fontSize: 13 }}>Kurlar yükleniyor...</div>
+        <div style={{ color: S.muted, fontSize: 15 }}>Kurlar yükleniyor...</div>
       ) : (
         <>
           {/* Rate cards */}
@@ -107,15 +107,15 @@ export default function CurrencyRates() {
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <span className="currency-flag" aria-hidden="true">{CURRENCY_FLAGS[code] || "🏳️"}</span>
-                        <span style={{ fontSize: 14, fontWeight: 800, color: S.text }}>{code}</span>
+                        <span style={{ fontSize: 16, fontWeight: 800, color: S.text }}>{code}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: S.muted }}>{currencyName(code)}</div>
+                      <div style={{ fontSize: 13, color: S.muted }}>{currencyName(code)}</div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <div style={{ fontFamily: FONT_MONO, fontWeight: 800, fontSize: 16, color: S.text }}>
                         {TRY(rate)}
                       </div>
-                      <div style={{ fontSize: 10, color: S.muted }}>1 {code} = ₺{rate.toFixed(2)}</div>
+                      <div style={{ fontSize: 13, color: S.muted }}>1 {code} = ₺{rate.toFixed(2)}</div>
                     </div>
                   </div>
                 </Card>
@@ -140,10 +140,10 @@ export default function CurrencyRates() {
                         padding: "4px 10px",
                         borderRadius: 20,
                         border: `1px solid ${selectedChart === code ? RATE_COLORS[code] : S.border}`,
-                        background: selectedChart === code ? `${RATE_COLORS[code]}22` : "transparent",
-                        color: selectedChart === code ? RATE_COLORS[code] : S.muted,
+                        background: selectedChart === code ? tint(RATE_COLORS[code], 13) : "transparent",
+                        color: selectedChart === code ? S.text : S.muted,
                         cursor: "pointer",
-                        fontSize: 11,
+                        fontSize: 13,
                         fontFamily: FONT_BODY,
                         fontWeight: 700,
                       }}
@@ -156,10 +156,10 @@ export default function CurrencyRates() {
               </div>
               <ResponsiveContainer width="100%" height={220}>
                 <LineChart data={chartData}>
-                  <CartesianGrid stroke={`${S.border}60`} vertical={false} />
-                  <XAxis dataKey="day" tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_BODY }} />
+                  <CartesianGrid stroke={S.border} vertical={false} />
+                  <XAxis dataKey="day" tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_BODY }} />
                   <YAxis
-                    tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_MONO }}
+                    tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_MONO }}
                     domain={["auto", "auto"]}
                     tickFormatter={(v) => `₺${v.toFixed(0)}`}
                     width={54}
@@ -169,10 +169,10 @@ export default function CurrencyRates() {
                     contentStyle={{
                       background: "var(--bf-tooltip-bg)",
                       border: "1px solid var(--bf-tooltip-border)",
-                      borderRadius: 8,
+                      borderRadius: 6,
                       color: "var(--bf-tooltip-text)",
                       boxShadow: "var(--bf-tooltip-shadow)",
-                      fontSize: 12,
+                      fontSize: 14,
                     }}
                   />
                   <Line
@@ -186,7 +186,7 @@ export default function CurrencyRates() {
                 </LineChart>
               </ResponsiveContainer>
               {historyNotice && (
-                <p style={{ fontSize: 10, color: S.amber, marginTop: 8 }}>
+                <p style={{ fontSize: 13, color: S.amber, marginTop: 8 }}>
                   {historyNotice}
                 </p>
               )}
@@ -196,7 +196,7 @@ export default function CurrencyRates() {
               <p className="chart-card-title" style={{ marginBottom: 16 }}>Çeviri Aracı</p>
               <div style={{ display: "grid", gap: 10 }}>
                 <div>
-                  <label style={{ fontSize: 11, color: S.muted, display: "block", marginBottom: 4 }}>Kaynak tutar</label>
+                  <label style={{ fontSize: 13, color: S.muted, display: "block", marginBottom: 4 }}>Kaynak tutar</label>
                   <input
                     type="number"
                     min="0"
@@ -207,7 +207,7 @@ export default function CurrencyRates() {
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 11, color: S.muted, display: "block", marginBottom: 4 }}>Kaynak para birimi</label>
+                  <label style={{ fontSize: 13, color: S.muted, display: "block", marginBottom: 4 }}>Kaynak para birimi</label>
                   <select value={fromCur} onChange={(e) => setFromCur(e.target.value)} style={inputStyle}>
                     {SUPPORTED_CURRENCIES.map((c) => (
                       <option key={c} value={c}>{CURRENCY_FLAGS[c]} {CURRENCY_SYMBOLS[c]} {c} - {currencyName(c)}</option>
@@ -216,7 +216,7 @@ export default function CurrencyRates() {
                 </div>
                 <div style={{ textAlign: "center", color: S.muted, fontSize: 18, lineHeight: 1 }}>↕</div>
                 <div>
-                  <label style={{ fontSize: 11, color: S.muted, display: "block", marginBottom: 4 }}>Hedef para birimi</label>
+                  <label style={{ fontSize: 13, color: S.muted, display: "block", marginBottom: 4 }}>Hedef para birimi</label>
                   <select value={toCur} onChange={(e) => setToCur(e.target.value)} style={inputStyle}>
                     {SUPPORTED_CURRENCIES.map((c) => (
                       <option key={c} value={c}>{CURRENCY_FLAGS[c]} {CURRENCY_SYMBOLS[c]} {c} - {currencyName(c)}</option>
@@ -225,14 +225,14 @@ export default function CurrencyRates() {
                 </div>
                 <div
                   style={{
-                    background: `${S.green}12`,
-                    border: `1px solid ${S.green}40`,
-                    borderRadius: 10,
+                    background: tint(S.green, 7),
+                    border: `1px solid ${tint(S.green, 25)}`,
+                    borderRadius: 6,
                     padding: "14px 16px",
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontSize: 11, color: S.muted, marginBottom: 4 }}>
+                  <div style={{ fontSize: 13, color: S.muted, marginBottom: 4 }}>
                     {fromAmt || "0"} {fromCur} =
                   </div>
                   <div style={{ fontFamily: FONT_MONO, fontWeight: 900, fontSize: 22, color: S.green }}>
@@ -240,7 +240,7 @@ export default function CurrencyRates() {
                       ? TRY(convertedAmount)
                       : formatForeign(convertedAmount, toCur)}
                   </div>
-                  <div style={{ fontSize: 10, color: S.muted, marginTop: 4 }}>
+                  <div style={{ fontSize: 13, color: S.muted, marginTop: 4 }}>
                     Kur: 1 {fromCur} = {toCur === "TRY"
                       ? TRY(rates?.[fromCur] || 1)
                       : formatForeign(fromTRY(rates?.[fromCur] || 1, toCur, rates), toCur)}
@@ -249,14 +249,14 @@ export default function CurrencyRates() {
 
                 {/* Cross rates table */}
                 <div style={{ marginTop: 8 }}>
-                  <div style={{ fontSize: 11, color: S.muted, marginBottom: 8, fontWeight: 700 }}>Çapraz Kurlar</div>
+                  <div style={{ fontSize: 13, color: S.muted, marginBottom: 8, fontWeight: 700 }}>Çapraz Kurlar</div>
                   <div style={{ display: "grid", gap: 4 }}>
                     {DISPLAY_CURRENCIES.filter((c) => c !== fromCur).slice(0, 5).map((code) => {
                       const cross = rates ? fromTRY(toTRY(1, fromCur, rates), code, rates) : 0
                       return (
-                        <div key={code} style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
+                        <div key={code} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
                           <span style={{ color: S.sub }}>{CURRENCY_FLAGS[fromCur]} 1 {fromCur} →</span>
-                          <span style={{ fontFamily: FONT_MONO, color: RATE_COLORS[code] || S.text }}>
+                          <span style={{ fontFamily: FONT_MONO, color: S.text }}>
                             {CURRENCY_FLAGS[code]} {formatForeign(cross, code)} {code}
                           </span>
                         </div>

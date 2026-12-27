@@ -3,7 +3,7 @@ import Card from "../ui/Card"
 import EmptyState from "../ui/EmptyState"
 import FieldLabel from "../ui/FieldLabel"
 import Modal from "../ui/Modal"
-import { S, FONT_BODY, FONT_MONO, inputStyle, btnGhost, btnDanger, btnPrimary, PALETTE } from "../../constants/theme"
+import { S, FONT_BODY, FONT_MONO, inputStyle, btnGhost, btnDanger, btnPrimary, PALETTE, tint } from "../../constants/theme"
 import { TRY, sum } from "../../utils/helpers"
 import { suggestCategory } from "../../utils/categorySuggestions"
 import { fetchRates, toTRY, SUPPORTED_CURRENCIES, CURRENCY_SYMBOLS, formatForeign } from "../../services/currencyService"
@@ -237,14 +237,14 @@ export default function Transactions({
         {hasFilters && (
           <button
             onClick={clearFilters}
-            style={{ background: "transparent", border: "none", color: S.muted, cursor: "pointer", fontSize: 11, fontFamily: FONT_BODY, alignSelf: "flex-end", padding: "0 4px", marginBottom: 2 }}
+            style={{ background: "transparent", border: "none", color: S.muted, cursor: "pointer", fontSize: 13, fontFamily: FONT_BODY, alignSelf: "flex-end", padding: "0 4px", marginBottom: 2 }}
           >
             ✕ Temizle
           </button>
         )}
       </div>
       <div className="tx-toolbar-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <span style={{ fontSize: 12, color: S.muted, fontFamily: FONT_BODY }}>
+        <span style={{ fontSize: 14, color: S.muted, fontFamily: FONT_BODY }}>
           {filteredTxs.length} işlem ·{" "}
           <span style={{ color: S.green }}>{TRY(sum(filteredTxs.filter((t) => t.type === "income")))} gelir</span>
           {" · "}
@@ -273,7 +273,7 @@ export default function Transactions({
       {selectedIds.length > 0 && (
         <Card className="bulk-action-bar" style={{ padding: 14 }}>
           <div style={{ display: "grid", gridTemplateColumns: "auto 140px 1fr 140px auto auto", gap: 8, alignItems: "center" }}>
-            <strong style={{ color: S.green, fontSize: 13 }}>{selectedIds.length} seçili</strong>
+            <strong style={{ color: S.green, fontSize: 15 }}>{selectedIds.length} seçili</strong>
             <select value={bulkPatch.type} onChange={(e) => setBulkPatch((p) => ({ ...p, type: e.target.value, cat: "" }))} style={inputStyle}>
               <option value="">Tür değiştir</option>
               <option value="income">Gelir</option>
@@ -297,7 +297,7 @@ export default function Transactions({
       )}
       <Card className="tx-table-card" style={{ padding: 0, overflow: "hidden" }}>
         <table
-          style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}
+          style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}
         >
           <thead>
             <tr style={{ borderBottom: `1px solid ${S.border}` }}>
@@ -308,11 +308,9 @@ export default function Transactions({
                     style={{
                       padding: "11px 14px",
                       textAlign: i >= 6 ? "right" : "left",
-                      fontSize: 10,
+                      fontSize: 13,
                       fontWeight: 700,
                       color: S.muted,
-                      letterSpacing: 0,
-                      textTransform: "uppercase",
                     }}
                   >
                     {i === 0 ? (
@@ -323,7 +321,7 @@ export default function Transactions({
                         onChange={() => setSelectedIds(allVisibleSelected ? [] : filteredTxs.map((tx) => tx.id))}
                       />
                     ) : ["Tarih", "Kategori", "Tutar"].includes(h) ? (
-                      <button onClick={() => toggleSort(h === "Tarih" ? "date" : h === "Kategori" ? "cat" : "amount")} style={{ background: "transparent", border: 0, color: S.muted, cursor: "pointer", font: "inherit", textTransform: "uppercase" }}>
+                      <button onClick={() => toggleSort(h === "Tarih" ? "date" : h === "Kategori" ? "cat" : "amount")} style={{ background: "transparent", border: 0, color: S.muted, cursor: "pointer", font: "inherit" }}>
                         {h} {sort.key === (h === "Tarih" ? "date" : h === "Kategori" ? "cat" : "amount") ? (sort.dir === "asc" ? "↑" : "↓") : ""}
                       </button>
                     ) : h}
@@ -340,7 +338,7 @@ export default function Transactions({
                 <tr
                   key={t.id}
                   className="tx-list-row"
-                  style={{ borderBottom: `1px solid ${S.border}25` }}
+                  style={{ borderBottom: `1px solid ${S.border}` }}
                 >
                   <td style={{ padding: "11px 14px" }}>
                     <input className="tx-select-checkbox" type="checkbox" checked={selectedSet.has(t.id)} onChange={() => toggleSelect(t.id)} />
@@ -349,7 +347,7 @@ export default function Transactions({
                     style={{
                       padding: "11px 14px",
                       fontFamily: FONT_MONO,
-                      fontSize: 11,
+                      fontSize: 13,
                       color: S.muted,
                     }}
                   >
@@ -374,11 +372,11 @@ export default function Transactions({
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 5,
-                        background: c?.color + "20",
-                        color: c?.color,
+                        background: tint(c?.color, 32),
+                        color: S.text,
                         padding: "3px 10px",
                         borderRadius: 20,
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: 700,
                       }}
                     >
@@ -396,7 +394,7 @@ export default function Transactions({
                   <td
                     style={{
                       padding: "11px 14px",
-                      fontSize: 11,
+                      fontSize: 13,
                       color: S.muted,
                       maxWidth: 120,
                       overflow: "hidden",
@@ -409,13 +407,13 @@ export default function Transactions({
                   <td
                     style={{
                       padding: "11px 14px",
-                      fontSize: 11,
+                      fontSize: 13,
                       color: S.sub,
                     }}
                   >
                     {t.paymentMethod || "Kart"}
                     {(t.tags || []).length > 0 && (
-                      <div style={{ color: S.muted, fontSize: 10 }}>
+                      <div style={{ color: S.muted, fontSize: 13 }}>
                         {(t.tags || []).slice(0, 2).join(", ")}
                       </div>
                     )}
@@ -432,7 +430,7 @@ export default function Transactions({
                   <td
                     style={{
                       padding: "11px 14px",
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: 700,
                       color: t.type === "income" ? S.green : S.red,
                     }}
@@ -451,7 +449,7 @@ export default function Transactions({
                     {t.type === "income" ? "+" : "-"}
                     {TRY(t.amount)}
                     {t.originalCurrency && t.originalCurrency !== "TRY" && t.originalAmount != null && (
-                      <div style={{ fontSize: 10, color: S.muted, fontWeight: 400 }}>
+                      <div style={{ fontSize: 13, color: S.muted, fontWeight: 400 }}>
                         {formatForeign(t.originalAmount, t.originalCurrency)}
                       </div>
                     )}
@@ -473,7 +471,7 @@ export default function Transactions({
                           padding: "4px 9px",
                           color: S.sub,
                           cursor: "pointer",
-                          fontSize: 11,
+                          fontSize: 13,
                           fontFamily: FONT_BODY,
                         }}
                       >
@@ -568,11 +566,11 @@ export default function Transactions({
                     borderRadius: 9,
                     border: `1px solid ${txForm.type === v ? c : S.border}`,
                     background:
-                      txForm.type === v ? c + "1a" : "transparent",
+                      txForm.type === v ? tint(c, 10) : "transparent",
                     color: txForm.type === v ? c : S.muted,
                     cursor: "pointer",
                     fontWeight: 700,
-                    fontSize: 13,
+                    fontSize: 15,
                     fontFamily: FONT_BODY,
                   }}
                 >
@@ -621,7 +619,7 @@ export default function Transactions({
               </select>
             </div>
             {txForm.originalCurrency && txForm.originalCurrency !== "TRY" && txForm.amount && (
-              <div style={{ fontSize: 11, color: S.muted, marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: S.muted, marginTop: 4 }}>
                 ≈ {TRY(parseFloat(txForm.amount) || 0)} olarak kaydedilecek
               </div>
             )}

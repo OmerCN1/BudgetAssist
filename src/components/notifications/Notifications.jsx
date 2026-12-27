@@ -1,7 +1,7 @@
 import Card from "../ui/Card"
 import EmptyState from "../ui/EmptyState"
 import FieldLabel from "../ui/FieldLabel"
-import { S, FONT_MONO, btnGhost } from "../../constants/theme"
+import { S, FONT_MONO, btnGhost, tint } from "../../constants/theme"
 import { buildNotifications } from "../../utils/notifications"
 
 export default function Notifications({
@@ -44,17 +44,17 @@ export default function Notifications({
       ) : (
         <div style={{ display: "grid", gap: 10 }}>
           {items.map((item) => (
-            <Card key={item.id} className="notification-card-v2" style={{ borderColor: `${toneColor(item.severity)}55`, borderLeft: `3px solid ${toneColor(item.severity)}` }}>
+            <Card key={item.id} className="notification-card-v2">
               <div className="notifications-item-grid" style={{ display: "grid", gridTemplateColumns: "auto minmax(0,1fr) auto", gap: 14, alignItems: "center" }}>
                 <div
                   style={{
                     width: 42,
                     height: 42,
-                    borderRadius: 8,
+                    borderRadius: 6,
                     display: "grid",
                     placeItems: "center",
                     color: toneColor(item.severity),
-                    background: `${toneColor(item.severity)}14`,
+                    background: tint(toneColor(item.severity), 16),
                     fontWeight: 900,
                   }}
                 >
@@ -62,10 +62,10 @@ export default function Notifications({
                 </div>
                 <div>
                   <div style={{ color: S.text, fontWeight: 800 }}>{item.title}</div>
-                  <div style={{ color: S.sub, fontSize: 13, marginTop: 4 }}>{item.body}</div>
+                  <div style={{ color: S.sub, fontSize: 15, marginTop: 4 }}>{item.body}</div>
                 </div>
                 {item.isStored && !item.isRead && onMarkRead ? (
-                  <button onClick={() => onMarkRead(item.notificationId)} style={{ ...btnGhost, padding: "7px 10px", fontSize: 11 }}>
+                  <button onClick={() => onMarkRead(item.notificationId)} style={{ ...btnGhost, padding: "7px 10px", fontSize: 13 }}>
                     Okundu
                   </button>
                 ) : item.value && (

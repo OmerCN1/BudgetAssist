@@ -107,21 +107,12 @@ export default function Reports({
           <h1 className="page-title">Raporlar</h1>
           <p className="page-subtitle">Harcama ve gelir trendlerinize genel bakış.</p>
         </div>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div className="period-filter-group">
           {PERIODS.map((p) => (
             <button
               key={p.id}
               onClick={() => setPeriod(p.id)}
-              style={{
-                padding: "7px 14px",
-                borderRadius: 20,
-                border: `1px solid ${period === p.id ? S.green : S.border}`,
-                background: period === p.id ? `${S.green}22` : "transparent",
-                color: period === p.id ? S.green : S.sub,
-                fontSize: 12,
-                fontWeight: period === p.id ? 700 : 400,
-                cursor: "pointer",
-              }}
+              className={`period-filter-btn${period === p.id ? " is-active" : ""}`}
             >
               {p.label}
             </button>
@@ -152,23 +143,23 @@ export default function Reports({
           {hasTransactions ? (
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={monthlyData}>
-                <CartesianGrid stroke={`${S.border}80`} vertical={false} />
-                <XAxis dataKey="month" tick={{ fill: S.muted, fontSize: 11, fontFamily: FONT_BODY }} />
-                <YAxis tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_MONO }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
+                <CartesianGrid stroke={S.border} vertical={false} />
+                <XAxis dataKey="month" tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_BODY }} />
+                <YAxis tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_MONO }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
                 <Tooltip
                   cursor={{ fill: "transparent" }}
                   formatter={(v) => TRY(v)}
                   contentStyle={{
                     background: "var(--bf-tooltip-bg)",
                     border: "1px solid var(--bf-tooltip-border)",
-                    borderRadius: 8,
+                    borderRadius: 6,
                     color: "var(--bf-tooltip-text)",
                     boxShadow: "var(--bf-tooltip-shadow)",
                   }}
                 />
-                <Bar dataKey="Gelir" fill={S.green} radius={[6, 6, 0, 0]} />
-                <Bar dataKey="Gider" fill={S.red} radius={[6, 6, 0, 0]} />
-                <Bar dataKey="Net" fill="#06b6d4" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="Gelir" fill={S.mint} radius={[2, 2, 0, 0]} />
+                <Bar dataKey="Gider" fill={S.tomato} radius={[2, 2, 0, 0]} />
+                <Bar dataKey="Net" fill="var(--lilac)" radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -192,7 +183,7 @@ export default function Reports({
                   contentStyle={{
                     background: "var(--bf-tooltip-bg)",
                     border: "1px solid var(--bf-tooltip-border)",
-                    borderRadius: 8,
+                    borderRadius: 6,
                     color: "var(--bf-tooltip-text)",
                     boxShadow: "var(--bf-tooltip-shadow)",
                   }}
@@ -232,11 +223,11 @@ export default function Reports({
           {assetTrend.length > 1 ? (
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={assetTrend}>
-                <CartesianGrid stroke={`${S.border}70`} vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_BODY }} />
-                <YAxis tick={{ fill: S.muted, fontSize: 10, fontFamily: FONT_MONO }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
+                <CartesianGrid stroke={S.border} vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_BODY }} />
+                <YAxis tick={{ fill: S.muted, fontSize: 13, fontFamily: FONT_MONO }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
                 <Tooltip formatter={(v) => TRY(v)} contentStyle={tooltipStyle()} />
-                <Line type="monotone" dataKey="value" stroke={S.green} strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="value" stroke={S.mint} strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -322,7 +313,7 @@ function tooltipStyle() {
   return {
     background: "var(--bf-tooltip-bg)",
     border: "1px solid var(--bf-tooltip-border)",
-    borderRadius: 8,
+    borderRadius: 6,
     color: "var(--bf-tooltip-text)",
     boxShadow: "var(--bf-tooltip-shadow)",
   }
