@@ -1,3 +1,7 @@
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
+@import "@fontsource-variable/spline-sans-mono";
+
 /* Panelin kabuğu: landing ve giriş sayfalarındaki market fişi dilini taşır.
    Her ekranın bir alan rengi (--field) vardır; menüdeki seçili satır,
    başlık bandı ve sayfa zemini aynı renkten gelir. */
