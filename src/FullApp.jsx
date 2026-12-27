@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useMemo, useEffect, useCallback, useRef } fro
 
 import Header from "./components/layout/Header"
 import Card from "./components/ui/Card"
+import DemoBar from "./demo/DemoBar"
 
 import { useAuth } from "./hooks/useAuth"
 import {
@@ -41,7 +42,6 @@ import {
 import { loadAssetPortfolio, saveAsset, deleteAsset, saveAssetTransaction, recordAssetSnapshots } from "./services/assetService"
 import { loadStoredNotifications, markStoredNotificationRead } from "./services/notificationService"
 import PublicShell from "./components/auth/public/PublicShell"
-import DemoBar from "./demo/DemoBar"
 import { PALETTE, FONT_BODY, S, btnPrimary } from "./constants/theme"
 import { today, sum } from "./utils/helpers"
 import { extractReceiptFieldsFromText, suggestCategory } from "./utils/categorySuggestions"
