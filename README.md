@@ -48,6 +48,7 @@ BudgetAssist is a personal finance management application developed as an educat
 
 ## Implementation & Demo Scope
 
+- **Try it without an account:** [budget-assist.vercel.app/?demo](https://budget-assist.vercel.app/?demo) opens the full app with sample data. It runs entirely in the browser: nothing is sent to Supabase, and a reload brings the sample data back. AI Coach answers are calculated from the records instead of coming from a language model, and automatic receipt reading is off. The code is in [`src/demo`](src/demo).
 - **Implemented application flows:** Transaction, category, goal, debt, credit-card, and asset management, reports, and CSV import/export are implemented in the source. Account and persistent-data flows require a configured Supabase backend.
 - **Configuration-dependent integrations:** AI Coach and receipt OCR require deployed Supabase Edge Functions and a Groq API key. Email/SMS delivery requires the corresponding provider configuration. These integrations are not enabled merely by cloning the repository.
 - **Demonstration content:** Landing-page balances, charts, and use cases are sample content. Plan selection demonstrates subscription state; displayed prices do not represent a live checkout or payment service.
